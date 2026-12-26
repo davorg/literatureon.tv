@@ -1,0 +1,78 @@
+# Literature on TV
+
+Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The checked-in catalogue has 62 works by three authors, but its 11 production records and four cast credits are all for *Pride and Prejudice*. Empty cast and adaptation sections are common with the current data.
+
+## Build and preview
+
+Run from the repository root. Use Perl 5.38 or later for the experimental `class` feature in the generator. The build was verified with Perl 5.42.3. There is no dependency manifest. If you need to install the runtime modules, this is the set for the site build:
+
+```sh
+cpanm Template File::Copy::Recursive DBIx::Class DBD::SQLite \
+  Moose MooseX::MarkAsMethods MooseX::NonMoose \
+  DateTime::Format::SQLite MooX::Role::JSON_LD
+```
+
+Set the database and module paths explicitly for a build:
+
+```sh
+LIT_DB_FILE=db/literature.db PERL5LIB=lib perl bin/build
+python3 -m http.server 8000 --directory docs
+```
+
+Open `http://localhost:8000/`. Serve `docs/` at the root because site links and asset paths start with `/`. The build reads local files and needs no API key. The browser loads Bootstrap, fonts, analytics, and Amazon product images from external services.
+
+`docs/` is the checked-in publishing tree. Its `CNAME` specifies `literatureon.tv`, and the repository contains no deployment workflow or hosting configuration beyond that file. Make changes to the inputs, rebuild, and review the generated diff before committing a site change. The build writes into the existing output tree. It leaves stale pages and assets behind when a slug, record, or asset is removed, so review those paths explicitly. Keep `docs/CNAME` when rebuilding into a clean tree.
+
+## How the site fits together
+
+| Path | Role |
+| --- | --- |
+| [`bin/build`](bin/build), [`lib/Literature.pm`](lib/Literature.pm) | Build entry point and generator. It renders the home page, the five section indexes, one detail page per row, and the XML sitemap, then copies `static/` into `docs/`. |
+| [`lib/Literature/Schema.pm`](lib/Literature/Schema.pm), [`lib/Literature/Schema/Result/`](lib/Literature/Schema/Result/) | DBIx::Class schema and result classes. `get_schema` connects to the SQLite file named by `LIT_DB_FILE` and uses strict Unicode string handling. Result classes define relationships, JSON-LD fields, and page helpers. |
+| [`in/`](in/), [`tt_lib/`](tt_lib/) | Template Toolkit inputs. Plural templates render section indexes, singular templates render detail pages, and `index.tt` renders the home page. `tt_lib/page.tt` is the active Bootstrap 5 layout. `in/sitemap.tt` renders without the layout. |
+| [`static/`](static/), [`docs/`](docs/) | Source assets and published output. The active stylesheet is `static/css/litontv.css`. Author portraits live at `static/images/authors/<slug>.png`. `tt_lib/header.tt`, `tt_lib/footer.tt`, and `static/css/style.css` belong to an older layout. |
+
+The generator passes result sets to index templates and row objects to detail templates, where relationships supply the cross-links. Detail pages live at `/<section>/<slug>/` and are stored as `docs/<section>/<slug>/index.html`. The sitemap uses the same routes and stamps every entry with the local build date. Product helpers pick up to three Amazon ASINs from related records and shuffle the candidates, so product order can change between builds.
+
+## Maintaining catalogue data
+
+The build reads [`db/literature.db`](db/literature.db). To test a catalogue edit on a copy, use the SQLite CLI from the repository root:
+
+```sh
+scratch_db=$(mktemp -d)
+sqlite3 -readonly db/literature.db ".backup '$scratch_db/literature.db'"
+export LIT_DB_FILE="$scratch_db/literature.db"
+export PERL5LIB=lib
+```
+
+Point your editor or import command at that copy, then run `perl bin/build` to render it. Building from the repository root still writes to `docs/`. For a baseline build with an isolated output tree, extract the tracked checkout using `git archive HEAD` into a temporary directory and run the build there. If you are testing uncommitted source changes in isolation, copy the relevant inputs into that directory first.
+
+- `Author` and `Work` are linked through `AuthorWork`. `Character` and `Work` are linked through `CharacterAppearance`.
+- Every `Production` belongs to a `Work`. A missing production title falls back to the work title. Use `Film` or `TV Series` for production types that map to JSON-LD. A work type is `Book` or `Play`.
+- `ActorRole` links an actor, production, and character, with all three forming its primary key. A cast import should also link each character to the production's source work through `CharacterAppearance` so the character's appearances section works. `WorkProduct` and `ProductionProduct` hold Amazon ASINs.
+- Slugs are stored public URL identifiers. Populate them for new rows and check uniqueness within each section before building. [`util/make_slugs`](util/make_slugs) fills SQL `NULL` slugs from names or titles, using `title_year` for productions. It does not detect collisions or fill empty strings. Preserve existing slugs when editing display names unless a URL change is intended.
+- The SQLite schema allows missing birth dates, but author and actor JSON-LD currently dereference `born` unconditionally. Exercise those detail pages when adding people with incomplete dates. Author portraits also resolve by slug, so check the image when adding an author.
+
+### Database exports and schema changes
+
+The checked-in [`db/literature.sqlite.ddl`](db/literature.sqlite.ddl) and [`db/literature.sqlite.data`](db/literature.sqlite.data) restore an older catalogue. They lack `actor.biography`, `author.biography`, `work.synopsis`, and `production.imdb`. A build against that restored database fails when the ORM queries the missing columns.
+
+`bin/dump_ddl` and `bin/dump_data` overwrite those exports. A fresh split export from the current database also has a restore problem with the tested SQLite CLI. The schema dump includes `CREATE TABLE sqlite_sequence`, which `bin/load_ddl` cannot replay because SQLite reserves that internal table name. Use SQLite `.backup` for a database copy or a full `.dump` for a portable SQL export. Both preserved all rows in round-trip checks. `bin/load_ddl` deletes the database named by `LIT_DB_FILE` before loading its schema, so point it only at a disposable path.
+
+For schema changes, inspect the live schema with `sqlite3 -readonly db/literature.db .schema` and keep the database and result classes aligned. The result classes have marked generated sections and handwritten methods after the checksum marker. [`db/dbic.conf`](db/dbic.conf) points `dbicdump` at `db/literature.db` and writes to `lib/`. Try regeneration on a copy and review the diff for custom relationships, Moose configuration, and helpers before using it in the working tree.
+
+### One-off import and enrichment tools
+
+- Tracked [`data/`](data/) JSON files contain adaptation and cast research in several shapes. The build does not read them, and there is no tracked importer for them. `data/our_mutual_friend.json` fails a strict JSON parse in the current checkout.
+- Most scripts under [`util/`](util/) date from the MySQL version. The MySQL build, dump, and diagram scripts reference files removed from the repository. `util/make_slugs` uses the current SQLite connection.
+- [`bin/describe_person`](bin/describe_person) fills missing actor biographies and [`bin/describe_work`](bin/describe_work) fills missing work synopses. Each updates up to 20 rows per run and skips any defined value, including an empty string. The synopsis script expects a linked author and uses the first one. Both scripts use `OpenAPI::Client::OpenAI`, `OPENAI_API_KEY`, and the model configured in the scripts. Review generated text before publishing. The normal build only reads the stored text.
+- Some working copies may contain an untracked IMDb experiment (`load_imdb`, `load_prod_imdb`, `imdb.conf`, `imdb.ddl`, `lib/IMDB/`, `imdb_data/`, `imdb.db`, and `data/prod_imdb.json`). The raw TSV files and IMDb database can occupy many gigabytes. The tracked build requires none of them. IMDb links on the site use IDs stored in the catalogue database.
+
+## Verify a change
+
+There is no tracked test suite or CI configuration. Start with a full build, then use the preview and inspect the output diff:
+
+1. For data edits, run `sqlite3 -readonly "$LIT_DB_FILE" 'PRAGMA integrity_check; PRAGMA foreign_key_check;'` after setting `LIT_DB_FILE`. Expect `ok` and no foreign-key rows. Also check that changed rows have unique, nonempty slugs in their sections.
+2. Open `/works/pride-and-prejudice/`, `/productions/pride-and-prejudice_1995/`, and their linked author, character, and actor pages. These exercise the main relationships, stored prose, and layouts. Check the affected section index as well.
+3. Check `docs/sitemap.xml` for changed routes, parse the JSON-LD on affected detail pages, and check local links and assets. The baseline build produced 99 HTML pages, 99 sitemap URLs, and 93 valid JSON-LD blocks.
+4. Review `git status --short` and `git diff --stat`. Sitemap date changes and shuffled products can contribute unrelated diffs. For layout changes, check a detail page at desktop and narrow widths. The home page includes the welcome modal. The shared wrapper currently tries to initialize it on detail pages too, where its element is absent.
