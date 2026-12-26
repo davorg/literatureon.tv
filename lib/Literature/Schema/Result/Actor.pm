@@ -152,7 +152,8 @@ sub json_ld_type { 'Person' }
 
 sub json_ld_fields {
   [ 'name',
-    { birthDate => sub { $_[0]->born->strftime('%Y-%m-%d') } },
+    { birthDate => sub { $_[0]->born ?
+		     $_[0]->born->strftime('%Y-%m-%d') : undef } },
     { deathDate => sub { $_[0]->died ?
 		     $_[0]->died->strftime('%Y-%m-%d') : undef } },
   ]

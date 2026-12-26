@@ -5,9 +5,9 @@
 <p class="text-muted">Actor</p>
 
 [% IF actor.born OR actor.died %]
-<p>[% IF actor.born %]Born: [% actor.born.strftime('%m %B %Y'); END -%]
+<p>[% IF actor.born %]Born: [% actor.born.strftime('%d %B %Y'); END -%]
 [% IF actor.born AND actor.died %], [% END %]
-[% IF actor.died %]Died: [% actor.died.strftime('%m %B %Y'); END %]</p>
+[% IF actor.died %]Died: [% actor.died.strftime('%d %B %Y'); END %]</p>
 [% END %]
 <p><a href="http://imdb.com/name/[% actor.imdb %]">[% actor.name %] on IMDB</a></p>
 [% IF actor.biography -%]
@@ -20,7 +20,7 @@
 <h3>Roles</h3>
 <ul>
 [% FOREACH r IN actor.actor_roles %]
-<li>Played <a href="/characters/[% r.character.slug %]/">[% r.character.name %]</a> in
+<li>Played [% INCLUDE cast_character.tt role=r %] in
 <a href="/productions/[% r.production.slug %]">[% r.production.title %]</a>
 ([% r.production.description %])</li>
 [% END %]

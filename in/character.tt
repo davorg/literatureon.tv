@@ -25,7 +25,7 @@ by
 [% IF character.actor_roles.size %]
 <ul>
 [% FOR r IN character.actor_roles %]
-<li><a href="/actors/[% r.actor.slug %]/">[% r.actor.name %]</a> in
+<li><a href="/actors/[% r.actor.slug %]/">[% r.actor.name %]</a>[% IF r.name %] as [% r.name %][% END %] in
 <a href="/productions/[% r.production.slug %]/">[% r.production.title %]
   ([% r.production.description %])</a></li>
 [% END %]

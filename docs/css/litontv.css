@@ -163,6 +163,19 @@ aside.sidebar img {
   color: #fff !important;
 }
 
+.cast-matrix th,
+.cast-matrix td {
+  min-width: 8rem;
+}
+
+.cast-matrix tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: #fdfaf3;
+  box-shadow: 1px 0 0 var(--bs-border-color);
+}
+
 .synopsis p:first-of-type::first-letter,
 .biography p:first-of-type::first-letter {
   font-family: 'EB Garamond', serif;

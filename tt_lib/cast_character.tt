@@ -1,0 +1,1 @@
+[% IF role.name %][% role.name | html %] ([% END %]<a href="/characters/[% role.character.slug %]/">[% role.character.name | html %]</a>[% IF role.name %])[% END -%]

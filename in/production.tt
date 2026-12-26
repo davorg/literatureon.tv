@@ -18,7 +18,7 @@
 <ul>
 [% FOR a IN production.actor_roles %]
 <li><a href="/actors/[% a.actor.slug %]/">[% a.actor.name %]</a>
-as <a href="/characters/[% a.character.slug %]/">[% a.character.name %]</a></li>
+as [% INCLUDE cast_character.tt role=a %]</li>
 [% END %]
 </ul>
 [% ELSE %]

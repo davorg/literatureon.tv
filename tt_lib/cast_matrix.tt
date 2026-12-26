@@ -1,0 +1,25 @@
+<h3 id="cast-matrix-heading">Cast matrix</h3>
+<div class="table-responsive cast-matrix" role="region" aria-labelledby="cast-matrix-heading" tabindex="0">
+  <table class="table table-sm table-bordered align-middle mb-0">
+    <thead>
+      <tr>
+        <th scope="col">Character</th>
+[% FOREACH production IN matrix.productions -%]
+        <th scope="col">
+          <a href="/productions/[% production.slug %]/">[% production.year OR production.title | html %][% IF production.year AND production.title != work.title %]<br>[% production.title | html %][% END %]</a>
+        </th>
+[% END -%]
+      </tr>
+    </thead>
+    <tbody>
+[% FOREACH row IN matrix.rows -%]
+      <tr>
+        <th scope="row"><a href="/characters/[% row.character.slug %]/">[% row.character.name | html %]</a></th>
+[% FOREACH cell IN row.cells -%]
+        <td>[% IF cell.size %][% FOREACH actor IN cell %]<a href="/actors/[% actor.slug %]/">[% actor.name | html %]</a>[% UNLESS loop.last %]<br>[% END %][% END %][% ELSE %]<span aria-hidden="true">&mdash;</span><span class="visually-hidden">No cast credit</span>[% END %]</td>
+[% END -%]
+      </tr>
+[% END -%]
+    </tbody>
+  </table>
+</div>

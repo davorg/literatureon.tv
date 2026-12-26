@@ -210,6 +210,46 @@ sub asins {
   return map { $_->asin } $self->work_products->all;
 }
 
+sub cast_matrix {
+  my $self = shift;
+
+  my $roles = $self->result_source->schema->resultset('ActorRole')->search(
+    { 'production.work' => $self->id },
+    { prefetch => [qw(production character actor)] },
+  );
+
+  my (%productions, %characters, %cast);
+  while (my $role = $roles->next) {
+    my $production = $role->production;
+    my $character = $role->character;
+
+    $productions{$production->id} = $production;
+    $characters{$character->id} = $character;
+    push @{$cast{$character->id}{$production->id}}, $role->actor;
+  }
+
+  return unless %productions;
+
+  my @productions = sort {
+    ($a->year // 0) <=> ($b->year // 0) || $a->title cmp $b->title || $a->id <=> $b->id
+  } values %productions;
+  my @characters = sort {
+    $a->name cmp $b->name || $a->id <=> $b->id
+  } values %characters;
+
+  my @rows;
+  for my $character (@characters) {
+    my @cells;
+    for my $production (@productions) {
+      my $actors = $cast{$character->id}{$production->id} // [];
+      push @cells, [sort { $a->name cmp $b->name || $a->id <=> $b->id } @$actors];
+    }
+    push @rows, { character => $character, cells => \@cells };
+  }
+
+  return { productions => \@productions, rows => \@rows };
+}
+
 sub products {
   my $self = shift;
   my ($count) = @_;

@@ -32,4 +32,9 @@
 <p>No productions found</p>
 [% END %]
 
+[% matrix = work.cast_matrix -%]
+[% IF matrix -%]
+[% INCLUDE cast_matrix.tt -%]
+[% END -%]
+
 [% INCLUDE amazon.tt type='Books', search=work.title %]

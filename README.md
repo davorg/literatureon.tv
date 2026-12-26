@@ -1,6 +1,6 @@
 # Literature on TV
 
-Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The checked-in catalogue has 62 works by three authors, but its 11 production records and four cast credits are all for *Pride and Prejudice*. Empty cast and adaptation sections are common with the current data.
+Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The checked-in catalogue has 62 works by three authors, including 12 productions of *Pride and Prejudice* and six of *Sense and Sensibility*. Empty cast and adaptation sections are common with the current data.
 
 ## Build and preview
 
@@ -49,9 +49,9 @@ Point your editor or import command at that copy, then run `perl bin/build` to r
 
 - `Author` and `Work` are linked through `AuthorWork`. `Character` and `Work` are linked through `CharacterAppearance`.
 - Every `Production` belongs to a `Work`. A missing production title falls back to the work title. Use `Film` or `TV Series` for production types that map to JSON-LD. A work type is `Book` or `Play`.
-- `ActorRole` links an actor, production, and character, with all three forming its primary key. A cast import should also link each character to the production's source work through `CharacterAppearance` so the character's appearances section works. `WorkProduct` and `ProductionProduct` hold Amazon ASINs.
+- `ActorRole` links an actor, production, and character, with all three forming its primary key. Set its optional `name` when an adaptation renames the character, such as Lalita Bakshi for Elizabeth Bennet in *Bride and Prejudice*. Cast links still point to the shared character page. A cast import should also link each character to the production's source work through `CharacterAppearance`. `WorkProduct` and `ProductionProduct` hold Amazon ASINs.
 - Slugs are stored public URL identifiers. Populate them for new rows and check uniqueness within each section before building. [`util/make_slugs`](util/make_slugs) fills SQL `NULL` slugs from names or titles, using `title_year` for productions. It does not detect collisions or fill empty strings. Preserve existing slugs when editing display names unless a URL change is intended.
-- The SQLite schema allows missing birth dates, but author and actor JSON-LD currently dereference `born` unconditionally. Exercise those detail pages when adding people with incomplete dates. Author portraits also resolve by slug, so check the image when adding an author.
+- The SQLite schema allows missing birth dates. Actor JSON-LD omits a missing birth date, while author JSON-LD currently requires one. Author portraits resolve by slug, so check the image when adding an author.
 
 ### Database exports and schema changes
 
@@ -73,6 +73,6 @@ For schema changes, inspect the live schema with `sqlite3 -readonly db/literatur
 There is no tracked test suite or CI configuration. Start with a full build, then use the preview and inspect the output diff:
 
 1. For data edits, run `sqlite3 -readonly "$LIT_DB_FILE" 'PRAGMA integrity_check; PRAGMA foreign_key_check;'` after setting `LIT_DB_FILE`. Expect `ok` and no foreign-key rows. Also check that changed rows have unique, nonempty slugs in their sections.
-2. Open `/works/pride-and-prejudice/`, `/productions/pride-and-prejudice_1995/`, and their linked author, character, and actor pages. These exercise the main relationships, stored prose, and layouts. Check the affected section index as well.
-3. Check `docs/sitemap.xml` for changed routes, parse the JSON-LD on affected detail pages, and check local links and assets. The baseline build produced 99 HTML pages, 99 sitemap URLs, and 93 valid JSON-LD blocks.
+2. Open `/works/pride-and-prejudice/`, `/productions/pride-and-prejudice_2026/`, and their linked author, character, and actor pages. These exercise the main relationships, stored prose, and layouts. Check the affected section index as well.
+3. Check `docs/sitemap.xml` for changed routes, parse the JSON-LD on affected detail pages, and check local links and assets.
 4. Review `git status --short` and `git diff --stat`. Sitemap date changes and shuffled products can contribute unrelated diffs. For layout changes, check a detail page at desktop and narrow widths. The home page includes the welcome modal. The shared wrapper currently tries to initialize it on detail pages too, where its element is absent.

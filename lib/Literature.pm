@@ -26,6 +26,7 @@ field $tt = Template->new({
               INCLUDE_PATH => [ qw( in tt_lib ) ],
               OUTPUT_PATH  => 'docs',
               WRAPPER      => 'page.tt',
+              ENCODING     => 'UTF-8',
             });
 
 field $vars = {
@@ -49,7 +50,7 @@ method run {
 }
 
 method make_index {
-  $tt->process('index.tt', {}, 'index.html')
+  $tt->process('index.tt', {}, 'index.html', binmode => ':encoding(UTF-8)')
     or die $tt->error;
 }
 
@@ -62,10 +63,13 @@ method process_resource {
     $tt->process("$_.tt", {
       $_ => $rs,
       current_section => $_,
-    }, "$_/index.html")
+    }, "$_/index.html", binmode => ':encoding(UTF-8)')
       or die $tt->error;
 
     foreach my $obj ($rs->all) {
+      # Escape non-ASCII JSON characters before the template encodes the page.
+      $obj->json_ld_encoder->ascii(1);
+
       my $tt_vars = {
         $singular => $obj,
         current_section => $_,
@@ -80,7 +84,7 @@ method process_resource {
       }
 
       $tt->process("$singular.tt", $tt_vars,
-                   "$_/" . $obj->slug . '/index.html')
+                   "$_/" . $obj->slug . '/index.html', binmode => ':encoding(UTF-8)')
         or die $tt->error;
 
       push @{$vars->{$_}}, $obj;
@@ -91,7 +95,7 @@ method make_sitemap {
   # Hacky McHackface
   $tt->{SERVICE}{WRAPPER} = [];
 
-  $tt->process('sitemap.tt', $vars, 'sitemap.xml')
+  $tt->process('sitemap.tt', $vars, 'sitemap.xml', binmode => ':encoding(UTF-8)')
     or die $tt->error;
 }
 
