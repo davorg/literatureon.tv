@@ -6,7 +6,8 @@ CREATE TABLE IF NOT EXISTS "actor" (
 ,  "died" datetime DEFAULT NULL
 ,  "imdb" char(15) DEFAULT NULL
 ,  "slug" varchar(255) DEFAULT NULL
-);
+, biography text);
+CREATE TABLE sqlite_sequence(name,seq);
 CREATE INDEX idx_actor_name ON actor(name);
 CREATE TABLE IF NOT EXISTS "actor_role" (
   "actor" integer NOT NULL
@@ -28,7 +29,7 @@ CREATE TABLE IF NOT EXISTS "author" (
 ,  "died" datetime DEFAULT NULL
 ,  "imdb" char(15) NOT NULL
 ,  "slug" varchar(255) DEFAULT NULL
-);
+, biography text);
 CREATE INDEX idx_author_name ON author(name);
 CREATE TABLE IF NOT EXISTS "author_work" (
   "author" integer NOT NULL
@@ -62,7 +63,7 @@ CREATE TABLE IF NOT EXISTS "production" (
 ,  "slug" varchar(255) DEFAULT NULL
 ,  "type" text  DEFAULT NULL
 
-,  FOREIGN KEY ("work") REFERENCES "work" ("id")
+, imdb char(15),  FOREIGN KEY ("work") REFERENCES "work" ("id")
 );
 CREATE INDEX idx_production_work ON production(work);
 CREATE TABLE IF NOT EXISTS "production_product" (
@@ -79,7 +80,7 @@ CREATE TABLE work (
   published datetime DEFAULT NULL,
   slug TEXT DEFAULT NULL,
   type TEXT CHECK (type IN ('Book', 'Play')) DEFAULT NULL
-);
+, synopsis text);
 CREATE INDEX idx_work_title ON work(title);
 CREATE TABLE IF NOT EXISTS "work_product" (
   "id" integer NOT NULL PRIMARY KEY AUTOINCREMENT
