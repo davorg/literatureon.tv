@@ -1,7 +1,33 @@
 [% title = 'Actors' -%]
 
-<ul>
-[% FOREACH a IN actors.all.sort('name')-%]
-<li><a href="/actors/[% a.slug %]/">[% a.name %]</a></li>
+[% IF actor_groups.size -%]
+<nav aria-label="Actor index by first letter">
+  <ul class="actor-alphabet">
+[% FOREACH group IN actor_groups -%]
+    <li>
+[% IF group.actors.size -%]
+      <a href="#[% group.anchor %]">[% group.label %]</a>
+[% ELSE -%]
+      <span><span class="visually-hidden">No actors under </span>[% group.label %]</span>
 [% END -%]
-</ul>
+    </li>
+[% END -%]
+  </ul>
+</nav>
+
+<div class="actor-directory">
+[% FOREACH group IN actor_groups -%]
+[% NEXT UNLESS group.actors.size -%]
+  <section aria-labelledby="[% group.anchor %]">
+    <h2 id="[% group.anchor %]" tabindex="-1">[% group.label %]</h2>
+    <ul>
+[% FOREACH actor IN group.actors -%]
+      <li><a href="/actors/[% actor.slug %]/">[% actor.name | html %]</a></li>
+[% END -%]
+    </ul>
+  </section>
+[% END -%]
+</div>
+[% ELSE -%]
+<p>No actors found.</p>
+[% END -%]

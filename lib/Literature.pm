@@ -5,11 +5,12 @@ use experimental 'class';
 
 class Literature;
 
-use feature 'say';
+use feature qw(fc say);
 
 use Template;
 use File::Copy::Recursive 'dircopy';
 use Time::Piece;
+use Unicode::Normalize qw(NFD);
 use Literature::PageMetadata;
 use Literature::Schema;
 
@@ -68,6 +69,29 @@ method page_metadata (%fields) {
   );
 }
 
+method actor_groups ($actors) {
+  my @actors = map {
+    my $name_key = fc(NFD($_->name));
+    $name_key =~ s/\pM//g;
+    [$name_key, $_];
+  } $actors->all;
+  return [] unless @actors;
+
+  my %groups;
+  for my $entry (sort { $a->[0] cmp $b->[0] || $a->[1]->id <=> $b->[1]->id } @actors) {
+    my ($name_key, $actor) = @$entry;
+    my ($initial) = $name_key =~ /^\s*([a-z])/;
+    my $label = defined $initial ? uc($initial) : 'Other';
+    push @{$groups{$label}}, $actor;
+  }
+
+  my @letters = ('A' .. 'Z');
+  push @letters, 'Other' if $groups{Other};
+  return [
+    map { { label => $_, anchor => 'actors-' . lc($_), actors => $groups{$_} // [] } } @letters
+  ];
+}
+
 method process_resource {
     say "Processing $_";
     my $singular = s/s$//r;
@@ -75,7 +99,7 @@ method process_resource {
 
     my $rs = $schema->resultset($source);
 
-    $tt->process("$_.tt", {
+    my %index_vars = (
       $_ => $rs,
       current_section => $_,
       seo => $self->page_metadata(
@@ -85,7 +109,10 @@ method process_resource {
         section => $_,
         section_name => $section_name,
       ),
-    }, "$_/index.html", binmode => ':encoding(UTF-8)')
+    );
+    $index_vars{actor_groups} = $self->actor_groups($rs) if $source eq 'Actor';
+
+    $tt->process("$_.tt", \%index_vars, "$_/index.html", binmode => ':encoding(UTF-8)')
       or die $tt->error;
 
     foreach my $obj ($rs->all) {

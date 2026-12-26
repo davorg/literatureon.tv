@@ -163,6 +163,58 @@ aside.sidebar img {
   color: #fff !important;
 }
 
+.actor-alphabet {
+  display: flex;
+  position: relative;
+  gap: 0.125rem;
+  margin: 0 0 1.5rem;
+  padding: 0.125rem 0.125rem 1rem;
+  border-bottom: 1px solid #d4c4a8;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.actor-alphabet li {
+  flex: 1 0 auto;
+}
+
+.actor-alphabet li > * {
+  display: block;
+  min-width: 1.5rem;
+  padding: 0.25rem 0.125rem;
+  text-align: center;
+}
+
+.actor-alphabet a {
+  border-radius: 0.25rem;
+  font-weight: bold;
+}
+
+.actor-alphabet a:hover,
+.actor-alphabet a:focus-visible {
+  background-color: #eee2cc;
+}
+
+.actor-alphabet li > span {
+  color: #756957;
+}
+
+.actor-directory h2 {
+  break-after: avoid-column;
+  scroll-margin-top: 5rem;
+}
+
+.actor-directory li {
+  break-inside: avoid-column;
+}
+
+@media (min-width: 768px) {
+  .actor-directory {
+    column-count: 2;
+    column-gap: 2.5rem;
+  }
+}
+
 .cast-matrix th,
 .cast-matrix td {
   min-width: 8rem;
