@@ -2,13 +2,13 @@
 
 use strict;
 use warnings;
+use open qw(:std :encoding(UTF-8));
 
 use builtin qw[trim];
 use feature 'say';
 
 use OpenAPI::Client::OpenAI;
 use Time::Piece;
-use Encode qw[encode];
 
 use Literature::Schema;
 
@@ -52,7 +52,6 @@ sub describe_person {
   });
 
   my $text = $res->res->json->{choices}[0]{message}{content};
-  $text = encode('UTF-8', $text);
 
   say $text if $debug;
 
