@@ -1,7 +1,5 @@
 [% title = work.title -%]
 
-<script type="application/ld+json">
-[% work.json_ld %]</script>
 <p class="text-muted">Work</p>
 
 <p>By [% FOR a IN work.authors; '<a href="/authors/'; a.slug; '/">'; a.name; '</a> '; END %]</p>

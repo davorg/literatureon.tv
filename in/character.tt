@@ -1,7 +1,5 @@
 [% title = character.name %]
 
-<script type="application/ld+json">
-[% character.json_ld %]</script>
 <p class="text-muted">Character</p>
 
 [% IF character.imdb %]<p><a href="http://imdb.com/character/[% character.imdb %]">[% character.name %] on IMDB</a></p>[% END %]

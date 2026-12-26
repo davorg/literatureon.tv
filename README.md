@@ -9,7 +9,7 @@ Run from the repository root. Use Perl 5.38 or later for the experimental `class
 ```sh
 cpanm Template File::Copy::Recursive DBIx::Class DBD::SQLite \
   Moose MooseX::MarkAsMethods MooseX::NonMoose \
-  DateTime::Format::SQLite MooX::Role::JSON_LD
+  DateTime::Format::SQLite Moo HTML::Parser MooX::Role::SEOTags MooX::Role::JSON_LD
 ```
 
 Set the database and module paths explicitly for a build:
@@ -34,6 +34,8 @@ Open `http://localhost:8000/`. Serve `docs/` at the root because site links and 
 
 The generator passes result sets to index templates and row objects to detail templates, where relationships supply the cross-links. Detail pages live at `/<section>/<slug>/` and are stored as `docs/<section>/<slug>/index.html`. The sitemap uses the same routes and stamps every entry with the local build date. Product helpers pick up to three Amazon ASINs from related records and shuffle the candidates, so product order can change between builds.
 
+[`lib/Literature/PageMetadata.pm`](lib/Literature/PageMetadata.pm) supplies canonical URLs, descriptions, social tags, and JSON-LD to the shared page wrapper. The home page describes the site, section pages describe collections, and detail pages nest catalogue entities from the corresponding result classes.
+
 ## Maintaining catalogue data
 
 The build reads [`db/literature.db`](db/literature.db). To test a catalogue edit on a copy, use the SQLite CLI from the repository root:
@@ -51,7 +53,7 @@ Point your editor or import command at that copy, then run `perl bin/build` to r
 - Every `Production` belongs to a `Work`. A missing production title falls back to the work title. Use `Film` or `TV Series` for production types that map to JSON-LD. A work type is `Book` or `Play`.
 - `ActorRole` links an actor, production, and character, with all three forming its primary key. Set its optional `name` when an adaptation renames the character, such as Lalita Bakshi for Elizabeth Bennet in *Bride and Prejudice*. Cast links still point to the shared character page. A cast import should also link each character to the production's source work through `CharacterAppearance`. `WorkProduct` and `ProductionProduct` hold Amazon ASINs.
 - Slugs are stored public URL identifiers. Populate them for new rows and check uniqueness within each section before building. [`util/make_slugs`](util/make_slugs) fills SQL `NULL` slugs from names or titles, using `title_year` for productions. It does not detect collisions or fill empty strings. Preserve existing slugs when editing display names unless a URL change is intended.
-- The SQLite schema allows missing birth dates. Actor JSON-LD omits a missing birth date, while author JSON-LD currently requires one. Author portraits resolve by slug, so check the image when adding an author.
+- The SQLite schema allows missing birth dates. Actor and author JSON-LD omit dates when absent. Author portraits resolve by slug, so check the image when adding an author.
 
 ### Database exports and schema changes
 

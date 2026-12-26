@@ -195,12 +195,26 @@ use List::Util qw(shuffle);
 
 sub slug_cols { return qw[title]; }
 
-sub json_ld_type { $_[0]->type }
+sub json_ld_type { $_[0]->type || 'CreativeWork' }
 sub json_ld_fields { [
   { name => 'title' },
   { datePublished => sub { $_[0]->published ?
                        $_[0]->published->strftime('%Y-%m-%d') : undef } },
+  { author => sub {
+      my @authors = $_[0]->authors->all;
+      return @authors ? [map { { '@type' => 'Person', name => $_->name } } @authors] : undef;
+    } },
 ] }
+
+sub seo_summary {
+  my $self = shift;
+
+  return $self->synopsis if ($self->synopsis // '') =~ /\S/;
+
+  my @authors = map { $_->name } $self->authors->all;
+  my $credit = @authors ? ' by ' . join(', ', @authors) : '';
+  return 'Explore ' . $self->title . $credit . ' on Literature on TV.';
+}
 
 sub asins {
   my $self = shift;

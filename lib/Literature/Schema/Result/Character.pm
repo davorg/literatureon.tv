@@ -145,6 +145,14 @@ sub json_ld_fields {
   [ qw[ name ] ]
 }
 
+sub seo_summary {
+  my $self = shift;
+  my @titles = sort map { $_->title } $self->works->all;
+
+  return $self->name . ', a literary character on Literature on TV.' unless @titles;
+  return 'Explore ' . $self->name . ' from ' . join(', ', @titles) . ' and discover their screen appearances.';
+}
+
 sub products {
   my $self = shift;
   my ($count) = @_;

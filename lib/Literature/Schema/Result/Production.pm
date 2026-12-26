@@ -203,17 +203,41 @@ sub json_ld_type {
   return {
     'Film'      => 'Movie',
     'TV Series' => 'TVSeries',
-  }->{$_[0]->type};
+  }->{$_[0]->type // ''} // 'CreativeWork';
 }
 
 sub json_ld_fields {
   return [
     { name => 'title' },
-    { productionCompany => sub { {
-        '@type' => 'Organization',
-        name    => $_[0]->made_by,
-      } } },
+    { sameAs => sub { $_[0]->imdb ? 'https://www.imdb.com/title/' . $_[0]->imdb . '/' : undef } },
+    { isBasedOn => sub {
+        my $work = $_[0]->work;
+        return { '@type' => $work->json_ld_type, name => $work->title };
+      } },
+    { productionCompany => sub {
+        return unless $_[0]->made_by;
+        return { '@type' => 'Organization', name => $_[0]->made_by };
+      } },
+    { actor => sub {
+        my %seen;
+        my @actors = grep { !$seen{$_->id}++ } $_[0]->actors->all;
+        return @actors ? [map { { '@type' => 'Person', name => $_->name } } @actors] : undef;
+      } },
   ];
+}
+
+sub seo_summary {
+  my $self = shift;
+  my $title = $self->title;
+  $title .= ' (' . $self->year . ')' if defined $self->year;
+
+  my $work = $self->work;
+  my @authors = map { $_->name } $work->authors->all;
+  my $credit = @authors ? join(' and ', @authors) . "'s " : '';
+  my $format = { 'Film' => 'film', 'TV Series' => 'television' }->{$self->type // ''} // 'screen';
+  my $summary = "$title is a $format adaptation of $credit" . $work->title;
+  $summary .= ', produced by ' . $self->made_by if $self->made_by;
+  return $summary . '.';
 }
 
 around title => sub {

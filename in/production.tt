@@ -1,7 +1,5 @@
 [% title = production.title -%]
 
-<script type="application/ld+json">
-[% production.json_ld %]</script>
 <p class="text-muted">Production</p>
 
 <p>[% production.description %]<p>

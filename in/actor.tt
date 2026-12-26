@@ -1,7 +1,5 @@
 [% title = actor.name -%]
 
-<script type="application/ld+json">
-[% actor.json_ld %]</script>
 <p class="text-muted">Actor</p>
 
 [% IF actor.born OR actor.died %]

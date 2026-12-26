@@ -156,7 +156,23 @@ sub json_ld_fields {
 		     $_[0]->born->strftime('%Y-%m-%d') : undef } },
     { deathDate => sub { $_[0]->died ?
 		     $_[0]->died->strftime('%Y-%m-%d') : undef } },
+    { sameAs => sub { $_[0]->imdb ? 'https://www.imdb.com/name/' . $_[0]->imdb . '/' : undef } },
   ]
+}
+
+sub seo_summary {
+  my $self = shift;
+
+  return $self->biography if ($self->biography // '') =~ /\S/;
+
+  my $role = $self->actor_roles->first;
+  return $self->name . ', actor on Literature on TV.' unless $role;
+
+  my $production = $role->production;
+  my $title = $production->title;
+  $title .= ' (' . $production->year . ')' if defined $production->year;
+
+  return $self->name . ' plays ' . ($role->name || $role->character->name) . " in $title.";
 }
 
 sub products {
