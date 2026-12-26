@@ -1,6 +1,6 @@
 [% title = actor.name -%]
 
-<p class="text-muted">Actor</p>
+<p class="detail-type">Actor</p>
 
 [% IF actor.born OR actor.died %]
 <p>[% IF actor.born %]Born: [% actor.born.strftime('%d %B %Y'); END -%]

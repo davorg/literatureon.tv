@@ -1,6 +1,6 @@
 [% title = production.title -%]
 
-<p class="text-muted">Production</p>
+<p class="detail-type">Production</p>
 
 <p>[% production.description %]<p>
 <p>Based on

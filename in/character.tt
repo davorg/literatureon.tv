@@ -1,6 +1,6 @@
 [% title = character.name %]
 
-<p class="text-muted">Character</p>
+<p class="detail-type">Character</p>
 
 [% IF character.imdb %]<p><a href="http://imdb.com/character/[% character.imdb %]">[% character.name %] on IMDB</a></p>[% END %]
 <h3>Appearances</h3>
