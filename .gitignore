@@ -1,1 +1,11 @@
 .env
+
+# Local IMDb import tools and data
+/data/prod_imdb.json
+/imdb.conf
+/imdb.db
+/imdb.ddl
+/imdb_data/
+/lib/IMDB/
+/load_imdb
+/load_prod_imdb
