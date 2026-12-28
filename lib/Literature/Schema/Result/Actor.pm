@@ -144,7 +144,7 @@ __PACKAGE__->many_to_many( roles => 'actor_roles', 'production' );
 
 with 'Literature::Role::HasSlug', 'MooX::Role::JSON_LD';
 
-use List::Util qw(shuffle);
+use List::Util qw(shuffle uniqstr);
 
 sub slug_cols { return qw[name]; }
 
@@ -180,22 +180,17 @@ sub products {
   my ($count) = @_;
   $count //= 3;
 
-  my @products;
-  for ($self->roles) {
-    push @products, $_->production_products;
+  my @productions = $self->roles;
+  my @asins = uniqstr map { $_->asin } map { $_->production_products } @productions;
+
+  if (@asins < $count) {
+    push @asins, map { $_->asin } map { $_->work->work_products } @productions;
   }
 
-  if (@products < $count) {
-    for ($self->roles) {
-      push @products, $_->work->work_products;
-    }
-  }
+  @asins = shuffle uniqstr @asins;
+  $#asins = $count - 1 if @asins >= $count;
 
-  @products = shuffle(@products);
-
-  $#products = $count -1 if $#products >= $count;
-
-  return [ map { $_->asin } @products ];
+  return \@asins;
 }
     
 # You can replace this text with custom code or comments, and it will be preserved on regeneration
