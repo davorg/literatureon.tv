@@ -2,7 +2,10 @@
 
 <p class="detail-type">Production</p>
 
-<p>[% production.description %]<p>
+<p>[% production.description | html %]</p>
+[% IF production.release_date -%]
+<p>Released <time datetime="[% production.release_date.ymd %]">[% production.release_date.strftime('%e %B %Y') %]</time></p>
+[% END -%]
 <p>Based on
 <a href="/works/[% production.work.slug %]/">[% production.work.title %]</a> by
 [% FOR a IN production.work.authors %]

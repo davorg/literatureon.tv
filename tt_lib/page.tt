@@ -77,6 +77,9 @@
     </div>
   </div>
 
+[% IF recent_productions.size -%]
+[% INCLUDE recent_productions.tt %]
+[% END -%]
   <div class="container">
     <div class="row">
       <aside class="col-12 col-md-2 order-1 order-md-1 mb-4 sidebar">
@@ -107,11 +110,5 @@
     <!-- Placed at the end of the document so the pages load faster -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        var myModal = new bootstrap.Modal(document.getElementById('modal'));
-        myModal.show();
-      });
-    </script>
   </body>
 </html>

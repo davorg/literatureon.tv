@@ -63,7 +63,7 @@ CREATE TABLE IF NOT EXISTS "production" (
 ,  "slug" varchar(255) DEFAULT NULL
 ,  "type" text  DEFAULT NULL
 
-, imdb char(15),  FOREIGN KEY ("work") REFERENCES "work" ("id")
+, imdb char(15), release_date DATE,  FOREIGN KEY ("work") REFERENCES "work" ("id")
 );
 CREATE INDEX idx_production_work ON production(work);
 CREATE TABLE IF NOT EXISTS "production_product" (

@@ -58,7 +58,15 @@ method make_index {
     summary => 'Explore film and television adaptations of novels and plays. Browse authors, productions, characters and actors, and compare casts across adaptations.',
   );
 
-  $tt->process('index.tt', { seo => $seo }, 'index.html', binmode => ':encoding(UTF-8)')
+  my @recent_productions = $schema->resultset('Production')->search(
+    { release_date => { '<=' => $vars->{date} } },
+    { order_by => { -desc => [qw(release_date id)] }, rows => 3 },
+  )->all;
+
+  $tt->process('index.tt', {
+    seo => $seo,
+    recent_productions => \@recent_productions,
+  }, 'index.html', binmode => ':encoding(UTF-8)')
     or die $tt->error;
 }
 

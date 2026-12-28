@@ -92,6 +92,11 @@ __PACKAGE__->table("production");
   is_nullable: 1
   size: 15
 
+=head2 release_date
+
+  data_type: 'date'
+  is_nullable: 1
+
 =cut
 
 __PACKAGE__->add_columns(
@@ -126,6 +131,8 @@ __PACKAGE__->add_columns(
   { data_type => "text", default_value => \"null", is_nullable => 1 },
   "imdb",
   { data_type => "char", is_nullable => 1, size => 15 },
+  "release_date",
+  { data_type => "date", is_nullable => 1 },
 );
 
 =head1 PRIMARY KEY
@@ -188,8 +195,8 @@ __PACKAGE__->belongs_to(
 );
 
 
-# Created by DBIx::Class::Schema::Loader v0.07053 @ 2025-06-07 12:12:51
-# DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:UbzdQNogjQ+Zdy0MJrzqYQ
+# Created by DBIx::Class::Schema::Loader v0.07053 @ 2026-12-28 16:09:26
+# DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:yXMFvuaZntUFgsYSXHgPBQ
 
 __PACKAGE__->many_to_many( actors => 'actor_roles', 'actor' );
 
@@ -209,6 +216,7 @@ sub json_ld_type {
 sub json_ld_fields {
   return [
     { name => 'title' },
+    { datePublished => sub { $_[0]->release_date ? $_[0]->release_date->ymd : undef } },
     { sameAs => sub { $_[0]->imdb ? 'https://www.imdb.com/title/' . $_[0]->imdb . '/' : undef } },
     { isBasedOn => sub {
         my $work = $_[0]->work;

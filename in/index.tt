@@ -1,7 +1,5 @@
 [% title = '' -%]
 
-[% INCLUDE modal.tt %]
-
 <p class="lead">
   <strong>Literature on TV</strong> is your guide to screen adaptations of
   classic English literature — from BBC period dramas to big-screen

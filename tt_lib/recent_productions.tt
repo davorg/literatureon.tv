@@ -1,0 +1,13 @@
+  <section class="container recent-productions-section" aria-labelledby="recent-productions">
+    <h2 id="recent-productions">Recent productions</h2>
+    <div class="recent-productions">
+[% FOREACH production IN recent_productions -%]
+      <article class="production-card">
+        <a href="/productions/[% production.slug %]/">
+          <h3>[% production.title | html %]</h3>
+          <p>[% production.type | html %] · <time datetime="[% production.release_date.ymd %]">[% production.release_date.strftime('%e %B %Y') %]</time></p>
+        </a>
+      </article>
+[% END -%]
+    </div>
+  </section>

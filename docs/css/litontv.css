@@ -56,6 +56,86 @@ a:hover {
   text-transform: uppercase;
 }
 
+.recent-productions-section {
+  margin-bottom: 2.5rem;
+}
+
+.recent-productions-section h2 {
+  margin-bottom: 1rem;
+}
+
+.recent-productions {
+  display: grid;
+  gap: 1rem;
+}
+
+.production-card {
+  --card-background: #523623;
+  --card-border: #d0a36e;
+  display: grid;
+}
+
+.production-card:nth-child(2) {
+  --card-background: #384334;
+  --card-border: #a9b68b;
+}
+
+.production-card:nth-child(3) {
+  --card-background: #4e333b;
+  --card-border: #c699a7;
+}
+
+.production-card > a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 10rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-top: 4px solid var(--card-border);
+  border-radius: 0.25rem;
+  background-color: var(--card-background);
+  box-shadow: 0 4px 12px rgb(62 46 30 / 16%);
+  color: #fdfaf3;
+  text-decoration: none;
+}
+
+.production-card > a:hover {
+  box-shadow: 0 6px 18px rgb(62 46 30 / 28%);
+}
+
+.production-card > a:focus-visible {
+  outline: 2px solid #5a3e26;
+  outline-offset: 3px;
+}
+
+.production-card > a:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.production-card h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.4rem, 2.5vw, 2.25rem);
+}
+
+.production-card p {
+  margin: 0;
+  color: #f3e6d4;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 768px) {
+  .recent-productions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .production-card > a {
+    min-height: 13rem;
+  }
+}
+
 .dropcap {
   float: left;
   font-size: 3rem;
