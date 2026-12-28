@@ -4,7 +4,7 @@
 
 [% IF character.imdb %]<p><a href="http://imdb.com/character/[% character.imdb %]">[% character.name %] on IMDB</a></p>[% END %]
 <h3>Appearances</h3>
-[% IF character.works.size %]
+[% IF character.related_resultset('character_appearances').count -%]
 <ul>
 [% FOR w IN character.works %]
 <li><a href="/works/[% w.slug %]/">[% w.title %]</a>

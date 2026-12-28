@@ -6,10 +6,10 @@
     "productionIMDB": "tt0038574",
     "cast": {
       "Pip": {"actor": "John Mills", "imdb": "nm0590055"},
-      "Estella": {"actor": "Valerie Hobson", "imdb": "nm0388629"},
-      "Miss Havisham": {"actor": "Martita Hunt", "imdb": "nm0402037"},
-      "Joe Gargery": {"actor": "Bernard Miles", "imdb": "nm0587277"},
-      "Abel Magwitch": {"actor": "Finlay Currie", "imdb": "nm0192889"}
+      "Estella": {"actor": "Valerie Hobson", "imdb": "nm0387753"},
+      "Miss Havisham": {"actor": "Martita Hunt", "imdb": "nm0402558"},
+      "Joe Gargery": {"actor": "Bernard Miles", "imdb": "nm0587061"},
+      "Abel Magwitch": {"actor": "Finlay Currie", "imdb": "nm0192958"}
     }
   },
   {
@@ -31,10 +31,10 @@
     "format": "TV Miniseries",
     "productionIMDB": "tt1949720",
     "cast": {
-      "Pip": {"actor": "Douglas Booth", "imdb": "nm2940235"},
+      "Pip": {"actor": "Douglas Booth", "imdb": "nm3150488"},
       "Estella": {"actor": "Vanessa Kirby", "imdb": "nm3948952"},
       "Miss Havisham": {"actor": "Gillian Anderson", "imdb": "nm0000096"},
-      "Joe Gargery": {"actor": "Shaun Dooley", "imdb": "nm0233310"},
+      "Joe Gargery": {"actor": "Shaun Dooley", "imdb": "nm0233215"},
       "Abel Magwitch": {"actor": "Ray Winstone", "imdb": "nm0935653"}
     }
   },
@@ -47,7 +47,7 @@
       "Pip": {"actor": "Jeremy Irvine", "imdb": "nm3528539"},
       "Estella": {"actor": "Holliday Grainger", "imdb": "nm0334441"},
       "Miss Havisham": {"actor": "Helena Bonham Carter", "imdb": "nm0000307"},
-      "Joe Gargery": {"actor": "Jason Flemyng", "imdb": "nm0281143"},
+      "Joe Gargery": {"actor": "Jason Flemyng", "imdb": "nm0002076"},
       "Abel Magwitch": {"actor": "Ralph Fiennes", "imdb": "nm0000146"}
     }
   }
