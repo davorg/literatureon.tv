@@ -12,7 +12,7 @@
 <p><a href="http://imdb.com/title/[% production.imdb %]">[% production.title %] on IMDB</a></p>
 
 <h3>Cast</h3>
-[% IF production.actor_roles.size %]
+[% IF production.related_resultset('actor_roles').count %]
 <ul>
 [% FOR a IN production.actor_roles %]
 <li><a href="/actors/[% a.actor.slug %]/">[% a.actor.name %]</a>

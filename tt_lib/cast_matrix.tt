@@ -5,8 +5,9 @@
       <tr>
         <th scope="col">Character</th>
 [% FOREACH production IN matrix.productions -%]
+[% year = production.year -%]
         <th scope="col">
-          <a href="/productions/[% production.slug %]/">[% production.year OR production.title | html %][% IF production.year AND production.title != work.title %]<br>[% production.title | html %][% END %]</a>
+          <a href="/productions/[% production.slug %]/">[% year OR production.title | html %][% IF year AND production.title != work.title %]<br>[% production.title | html %][% ELSIF year AND year_counts.$year > 1 %]<br>[% production.made_by OR production.type | html %][% END %]</a>
         </th>
 [% END -%]
       </tr>

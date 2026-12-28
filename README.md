@@ -1,6 +1,6 @@
 # Literature on TV
 
-Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The checked-in catalogue has 62 works by three authors, including 12 productions of *Pride and Prejudice* and six of *Sense and Sensibility*. Empty cast and adaptation sections are common with the current data.
+Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The checked-in catalogue has 62 works by three authors, including 12 productions of *Pride and Prejudice* and six each of *Sense and Sensibility* and *A Tale of Two Cities*. Empty cast and adaptation sections are common with the current data.
 
 ## Build and preview
 
@@ -57,7 +57,7 @@ Point your editor or import command at that copy, then run `perl bin/build` to r
 
 ### Database exports and schema changes
 
-The checked-in [`db/literature.sqlite.ddl`](db/literature.sqlite.ddl) and [`db/literature.sqlite.data`](db/literature.sqlite.data) restore an older catalogue. They lack `actor.biography`, `author.biography`, `work.synopsis`, and `production.imdb`. A build against that restored database fails when the ORM queries the missing columns.
+The build uses [`db/literature.db`](db/literature.db). The checked-in [DDL](db/literature.sqlite.ddl) and [data](db/literature.sqlite.data) provide text snapshots for inspecting schema and catalogue changes.
 
 `bin/dump_ddl` and `bin/dump_data` overwrite those exports. A fresh split export from the current database also has a restore problem with the tested SQLite CLI. The schema dump includes `CREATE TABLE sqlite_sequence`, which `bin/load_ddl` cannot replay because SQLite reserves that internal table name. Use SQLite `.backup` for a database copy or a full `.dump` for a portable SQL export. Both preserved all rows in round-trip checks. `bin/load_ddl` deletes the database named by `LIT_DB_FILE` before loading its schema, so point it only at a disposable path.
 

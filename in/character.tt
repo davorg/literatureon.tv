@@ -16,11 +16,11 @@ by
 [% END %]
 </ul>
 [% ELSE %]
-<p>No appearances found.</p>
+<p>No appearances in a source work recorded.</p>
 [% END %]
 
 <h3>Played By</h3>
-[% IF character.actor_roles.size %]
+[% IF character.related_resultset('actor_roles').count %]
 <ul>
 [% FOR r IN character.actor_roles %]
 <li><a href="/actors/[% r.actor.slug %]/">[% r.actor.name %]</a>[% IF r.name %] as [% r.name %][% END %] in

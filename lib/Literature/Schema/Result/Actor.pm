@@ -165,7 +165,7 @@ sub seo_summary {
 
   return $self->biography if ($self->biography // '') =~ /\S/;
 
-  my $role = $self->actor_roles->first;
+  my $role = $self->actor_roles->search({}, { rows => 1 })->single;
   return $self->name . ', actor on Literature on TV.' unless $role;
 
   my $production = $role->production;

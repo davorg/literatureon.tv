@@ -149,8 +149,17 @@ sub seo_summary {
   my $self = shift;
   my @titles = sort map { $_->title } $self->works->all;
 
-  return $self->name . ', a literary character on Literature on TV.' unless @titles;
-  return 'Explore ' . $self->name . ' from ' . join(', ', @titles) . ' and discover their screen appearances.';
+  return 'Explore ' . $self->name . ' from ' . join(', ', @titles) . ' and discover their screen appearances.' if @titles;
+
+  my $role = $self->actor_roles->search({}, { rows => 1 })->single;
+  if ($role) {
+    my $production = $role->production;
+    my $title = $production->title;
+    $title .= ' (' . $production->year . ')' if defined $production->year;
+    return $self->name . ' is played by ' . $role->actor->name . " in $title.";
+  }
+
+  return $self->name . ', a character on Literature on TV.';
 }
 
 sub products {
