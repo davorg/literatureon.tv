@@ -200,9 +200,7 @@ __PACKAGE__->belongs_to(
 
 __PACKAGE__->many_to_many( actors => 'actor_roles', 'actor' );
 
-with 'Literature::Role::HasSlug', 'MooX::Role::JSON_LD';
-
-use List::Util qw(shuffle);
+with 'Literature::Role::HasSlug', 'Literature::Role::HasProducts', 'MooX::Role::JSON_LD';
 
 sub slug_cols { return qw[title year]; }
 
@@ -273,22 +271,8 @@ sub description{
   return $description;
 }
 
-sub products {
-  my $self = shift;
-  my ($count) = @_;
-  $count //= 3;
-
-  my @products = $self->production_products->all;
-
-  if (@products < $count) {
-    push @products, $self->work->work_products->all;
-  }
-
-  @products = shuffle(@products);
-
-  $#products = $count -1 if $#products >= $count;
-
-  return [ map { $_->asin } @products ];
+sub product_paths {
+  return [qw(production_products)], [qw(work work_products)];
 }
 
 # You can replace this text with custom code or comments, and it will be preserved on regeneration

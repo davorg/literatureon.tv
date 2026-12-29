@@ -142,9 +142,7 @@ __PACKAGE__->has_many(
 
 __PACKAGE__->many_to_many( roles => 'actor_roles', 'production' );
 
-with 'Literature::Role::HasSlug', 'MooX::Role::JSON_LD';
-
-use List::Util qw(shuffle uniqstr);
+with 'Literature::Role::HasSlug', 'Literature::Role::HasProducts', 'MooX::Role::JSON_LD';
 
 sub slug_cols { return qw[name]; }
 
@@ -175,24 +173,10 @@ sub seo_summary {
   return $self->name . ' plays ' . ($role->name || $role->character->name) . " in $title.";
 }
 
-sub products {
-  my $self = shift;
-  my ($count) = @_;
-  $count //= 3;
-
-  my @productions = $self->roles;
-  my @asins = uniqstr map { $_->asin } map { $_->production_products } @productions;
-
-  if (@asins < $count) {
-    push @asins, map { $_->asin } map { $_->work->work_products } @productions;
-  }
-
-  @asins = shuffle uniqstr @asins;
-  $#asins = $count - 1 if @asins >= $count;
-
-  return \@asins;
+sub product_paths {
+  return [qw(roles production_products)], [qw(roles work work_products)];
 }
-    
+
 # You can replace this text with custom code or comments, and it will be preserved on regeneration
 __PACKAGE__->meta->make_immutable;
 1;

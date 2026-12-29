@@ -189,9 +189,7 @@ __PACKAGE__->many_to_many("characters", "character_appearances", "character");
 # Created by DBIx::Class::Schema::Loader v0.07053 @ 2025-06-08 10:36:31
 # DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:qsjZ/Cm8qVxswgKC6TR3Jg
 
-with 'Literature::Role::HasSlug', 'MooX::Role::JSON_LD';
-
-use List::Util qw(shuffle);
+with 'Literature::Role::HasSlug', 'Literature::Role::HasProducts', 'MooX::Role::JSON_LD';
 
 sub slug_cols { return qw[title]; }
 
@@ -264,23 +262,8 @@ sub cast_matrix {
   return { productions => \@productions, rows => \@rows };
 }
 
-sub products {
-  my $self = shift;
-  my ($count) = @_;
-  $count //= 3;
-
-  my @products = $self->work_products->all;
-
-  if (@products < $count) {
-    push @products, $_->production_products->all
-      for $self->productions->all;
-  }
-
-  @products = shuffle(@products);
-
-  $#products = $count -1 if $#products >= $count;
-
-  return [ map { $_->asin } @products ];
+sub product_paths {
+  return [qw(work_products)], [qw(productions production_products)];
 }
 
 # You can replace this text with custom code or comments, and it will be preserved on regeneration
