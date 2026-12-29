@@ -5,12 +5,12 @@
     "format": "Film",
     "productionIMDB": "tt0040662",
     "cast": {
-      "Oliver Twist": {"actor": "John Howard Davies", "imdb": "nm0203563"},
+      "Oliver Twist": {"actor": "John Howard Davies", "imdb": "nm0203791"},
       "Fagin": {"actor": "Alec Guinness", "imdb": "nm0000027"},
-      "Bill Sikes": {"actor": "Robert Newton", "imdb": "nm0628578"},
-      "Nancy": {"actor": "Kay Walsh", "imdb": "nm0909856"},
-      "Mr. Brownlow": {"actor": "Henry Stephenson", "imdb": "nm0827307"},
-      "Artful Dodger": {"actor": "Anthony Newley", "imdb": "nm0628102"}
+      "Bill Sikes": {"actor": "Robert Newton", "imdb": "nm0628579"},
+      "Nancy": {"actor": "Kay Walsh", "imdb": "nm0909727"},
+      "Mr. Brownlow": {"actor": "Henry Stephenson", "imdb": "nm0827261"},
+      "Artful Dodger": {"actor": "Anthony Newley", "imdb": "nm0627969"}
     }
   },
   {
@@ -19,54 +19,54 @@
     "format": "Film",
     "productionIMDB": "tt0063385",
     "cast": {
-      "Oliver Twist": {"actor": "Mark Lester", "imdb": "nm0504563"},
-      "Fagin": {"actor": "Ron Moody", "imdb": "nm0601136"},
+      "Oliver Twist": {"actor": "Mark Lester", "imdb": "nm0504492"},
+      "Fagin": {"actor": "Ron Moody", "imdb": "nm0600531"},
       "Bill Sikes": {"actor": "Oliver Reed", "imdb": "nm0001657"},
-      "Nancy": {"actor": "Shani Wallis", "imdb": "nm0909648"},
-      "Mr. Brownlow": {"actor": "Joseph O'Conor", "imdb": "nm0640617"},
-      "Artful Dodger": {"actor": "Jack Wild", "imdb": "nm0928337"}
+      "Nancy": {"actor": "Shani Wallis", "imdb": "nm0908861"},
+      "Mr. Brownlow": {"actor": "Joseph O'Conor", "imdb": "nm0640561"},
+      "Artful Dodger": {"actor": "Jack Wild", "imdb": "nm0928349"}
     }
   },
   {
     "title": "Oliver Twist",
     "year": 1985,
     "format": "TV Miniseries",
-    "productionIMDB": "tt0088514",
+    "productionIMDB": "tt0088586",
     "cast": {
-      "Oliver Twist": {"actor": "Ben Rodska", "imdb": "nm0736423"},
-      "Fagin": {"actor": "Eric Porter", "imdb": "nm0691938"},
-      "Bill Sikes": {"actor": "Michael Attwell", "imdb": "nm0041162"},
-      "Nancy": {"actor": "Amanda Harris", "imdb": "nm0364888"},
-      "Mr. Brownlow": {"actor": "Frank Middlemass", "imdb": "nm0585560"},
-      "Artful Dodger": {"actor": "Scott Funnell", "imdb": ""}
+      "Oliver Twist": {"actor": "Ben Rodska", "imdb": "nm0736168"},
+      "Fagin": {"actor": "Eric Porter", "imdb": "nm0692110"},
+      "Bill Sikes": {"actor": "Michael Attwell", "imdb": "nm0041112"},
+      "Nancy": {"actor": "Amanda Harris", "imdb": "nm0364421"},
+      "Mr. Brownlow": {"actor": "Frank Middlemass", "imdb": "nm0585460"},
+      "Artful Dodger": {"actor": "David Garlick", "imdb": "nm0307585"}
     }
   },
   {
     "title": "Oliver Twist",
     "year": 2005,
-    "format": "TV Miniseries",
-    "productionIMDB": "tt0384243",
+    "format": "Film",
+    "productionIMDB": "tt0380599",
     "cast": {
-      "Oliver Twist": {"actor": "William Miller", "imdb": "nm1093959"},
-      "Fagin": {"actor": "Timothy Spall", "imdb": "nm0001758"},
-      "Bill Sikes": {"actor": "Tom Hardy", "imdb": "nm0362766"},
-      "Nancy": {"actor": "Sophie Okonedo", "imdb": "nm0645683"},
-      "Mr. Brownlow": {"actor": "Edward Fox", "imdb": "nm0289344"},
-      "Artful Dodger": {"actor": "Adam Arnold", "imdb": ""}
+      "Oliver Twist": {"actor": "Barney Clark", "imdb": "nm1263280"},
+      "Fagin": {"actor": "Ben Kingsley", "imdb": "nm0001426"},
+      "Bill Sikes": {"actor": "Jamie Foreman", "imdb": "nm0286044"},
+      "Nancy": {"actor": "Leanne Rowe", "imdb": "nm0746560"},
+      "Mr. Brownlow": {"actor": "Edward Hardwicke", "imdb": "nm0362570"},
+      "Artful Dodger": {"actor": "Harry Eden", "imdb": "nm1002662"}
     }
   },
   {
     "title": "Oliver Twist",
     "year": 2007,
     "format": "TV Miniseries",
-    "productionIMDB": "tt1055321",
+    "productionIMDB": "tt1065309",
     "cast": {
-      "Oliver Twist": {"actor": "William Miller", "imdb": "nm1093959"},
+      "Oliver Twist": {"actor": "William Miller", "imdb": "nm2224305"},
       "Fagin": {"actor": "Timothy Spall", "imdb": "nm0001758"},
       "Bill Sikes": {"actor": "Tom Hardy", "imdb": "nm0362766"},
       "Nancy": {"actor": "Sophie Okonedo", "imdb": "nm0645683"},
-      "Mr. Brownlow": {"actor": "Julian Rhind-Tutt", "imdb": "nm0722636"},
-      "Artful Dodger": {"actor": "Adam Arnold", "imdb": "nm0037739"}
+      "Mr. Brownlow": {"actor": "Edward Fox", "imdb": "nm0002081"},
+      "Artful Dodger": {"actor": "Adam Arnold", "imdb": "nm2597055"}
     }
   }
 ]
