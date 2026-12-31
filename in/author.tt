@@ -3,9 +3,9 @@
 <p class="detail-type">Author</p>
 
 [% IF author.born OR author.died %]
-<p>[% IF author.born %]Born: [% author.born.strftime('%m %B %Y'); END -%]
-[% IF author.born AND author.died %], [% END %]
-[% IF author.died %]Died: [% author.died.strftime('%m %B %Y'); END %]</p>
+<p>[% IF author.born %]Born: [% author.born.strftime('%e %B %Y'); END -%]
+[% IF author.born AND author.died %], [% END -%]
+[% IF author.died %]Died: [% author.died.strftime('%e %B %Y'); END %]</p>
 [% END %]
 [% IF author.biography -%]
 <div class="biography">
@@ -14,9 +14,10 @@
 </div>
 [% END -%]
 <h3>Works</h3>
-[% IF author.works.size %]
+[% works = author.works_rs.search_rs({}, { order_by = 'published' }) -%]
+[% IF works.count %]
 <ul>
-[% FOR w IN author.works.sort('published') %]
+[% FOR w IN works.all %]
 <li><a href="/works/[% w.slug %]/">[% w.title %] ([% w.published.strftime('%Y') %])</a></li>
 [% END %]
 </ul>

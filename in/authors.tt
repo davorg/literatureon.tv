@@ -1,7 +1,15 @@
 [% title = 'Authors' -%]
 
+[% IF author_portraits.size -%]
+<div class="author-portraits" aria-hidden="true">
+[% FOREACH portrait IN author_portraits -%]
+  <img src="/images[% portrait.path | html %]" width="256" height="256" alt="" title="[% portrait.name | html %]">
+[% END -%]
+</div>
+[% END -%]
+
 <ul>
-[% FOREACH author IN authors.all.sort('name') -%]
+[% FOREACH author IN authors -%]
 <li><a href="/authors/[% author.slug %]/">[% author.name %]</a></li>
 [% END -%]
 </ul>

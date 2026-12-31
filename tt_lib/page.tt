@@ -51,12 +51,12 @@
         </li>
         [% FOREACH item IN nav_items -%]
         <li class="nav-item">
-          [% IF item.id == current_section -%]
+          [% IF on_section_index AND item.id == current_section -%]
           <a class="nav-link active disabled" aria-current="page" tabindex="-1">
             [% item.label %]
           </a>
           [% ELSE -%]
-          <a class="nav-link" href="[% item.path %]">
+          <a class="nav-link[% IF item.id == current_section %] active[% END %]" href="[% item.path %]">
             [% item.label %]
           </a>
           [% END -%]

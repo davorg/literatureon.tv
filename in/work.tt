@@ -20,20 +20,20 @@
 <p>No characters found.</p>
 [% END %]
 <h3>Productions</h3>
-[% productions = work.productions.sort('year') -%]
+[% productions = work.related_resultset('productions').search_rs({}, { order_by = 'year' }) -%]
 [% year_counts = {} -%]
-[% FOREACH production IN productions -%]
+[% FOREACH production IN productions.all -%]
 [% year = production.year; year_counts.$year = (year_counts.$year OR 0) + 1 -%]
 [% END -%]
-[% IF productions.size %]
+[% IF productions.count %]
 <ul>
-[% FOR p IN productions %]
+[% FOR p IN productions.all %]
 [% year = p.year -%]
 <li><a href="/productions/[% p.slug %]/">[% year %][% IF p.title != work.title %] ([% p.title | html %])[% ELSIF year_counts.$year > 1 %] ([% p.made_by OR p.type | html %])[% END %]</a></li>
 [% END %]
 </ul>
 [% ELSE %]
-<p>No productions found</p>
+<p>No productions found.</p>
 [% END %]
 
 [% matrix = work.cast_matrix -%]

@@ -236,6 +236,23 @@ aside.sidebar img {
   margin-right: auto;
 }
 
+.author-portraits {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(0.25rem, 1vw, 0.75rem);
+  margin-bottom: 1.5rem;
+}
+
+.author-portraits img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 8rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 .btn-primary {
   background-color: #5a3e26;
   border-color: #5a3e26;

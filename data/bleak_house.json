@@ -1,15 +1,203 @@
 [
   {
     "title": "Bleak House",
+    "year": 1920,
+    "format": "Film",
+    "productionIMDB": "tt0011001",
+    "company": "Ideal Films",
+    "release_date": "1920-01-15",
+    "cast": {
+      "Lady Dedlock": {
+        "actor": "Constance Collier",
+        "imdb": "nm0171887"
+      },
+      "Esther Summerson": {
+        "actor": "Berta Gellardi",
+        "imdb": "nm0312357"
+      },
+      "Miss Barbary": {
+        "actor": "Helen Haye",
+        "imdb": "nm0370848"
+      },
+      "Sir Leicester Dedlock": {
+        "actor": "A. Harding Steerman",
+        "imdb": "nm0824881"
+      },
+      "Mr Tulkinghorn": {
+        "actor": "E. Vivian Reynolds",
+        "imdb": "nm0721701"
+      },
+      "William Guppy": {
+        "actor": "Norman Page",
+        "imdb": "nm0656295"
+      },
+      "Jo": {
+        "actor": "Anthony St. John",
+        "imdb": "nm0820611"
+      },
+      "Sergeant George": {
+        "actor": "Teddy Arundell",
+        "imdb": "nm0038043"
+      },
+      "Inspector Bucket": {
+        "actor": "Clifford Heatherley",
+        "imdb": "nm0372751"
+      },
+      "Captain James Hawdon": {
+        "actor": "Ian Swinley",
+        "imdb": "nm0842736"
+      }
+    }
+  },
+  {
+    "title": "Bleak House",
+    "year": 1922,
+    "format": "Film",
+    "productionIMDB": "tt0302348",
+    "company": "Master Films",
+    "release_date": null,
+    "cast": {
+      "Lady Dedlock": {
+        "actor": "Sybil Thorndike",
+        "imdb": "nm0861345"
+      },
+      "Esther Summerson": {
+        "actor": "Betty Doyle",
+        "imdb": "nm0236285"
+      },
+      "Sir Leicester Dedlock": {
+        "actor": "Stacey Gaunt",
+        "imdb": "nm0310149"
+      },
+      "Inspector Bucket": {
+        "actor": "Harry Worth",
+        "imdb": "nm0941678"
+      },
+      "Jo": {
+        "actor": "Alec Alexander",
+        "imdb": "nm1091855",
+        "credited_as": "Joe"
+      }
+    }
+  },
+  {
+    "title": "Bleak House",
+    "year": 1959,
+    "format": "TV Series",
+    "productionIMDB": "tt0224837",
+    "company": "BBC",
+    "release_date": "1959-10-16",
+    "cast": {
+      "Esther Summerson": {
+        "actor": "Diana Fairfax",
+        "imdb": "nm0265563"
+      },
+      "John Jarndyce": {
+        "actor": "Andrew Cruickshank",
+        "imdb": "nm0189972"
+      },
+      "Lady Dedlock": {
+        "actor": "Iris Russell",
+        "imdb": "nm0751198"
+      },
+      "Richard Carstone": {
+        "actor": "Colin Jeavons",
+        "imdb": "nm0420010"
+      },
+      "Ada Clare": {
+        "actor": "Elizabeth Shepherd",
+        "imdb": "nm0791774"
+      },
+      "William Guppy": {
+        "actor": "Timothy Bateson",
+        "imdb": "nm0061063"
+      },
+      "Mr Tulkinghorn": {
+        "actor": "John Phillips",
+        "imdb": "nm0680515"
+      },
+      "Allan Woodcourt": {
+        "actor": "Jerome Willis",
+        "imdb": "nm0932361"
+      },
+      "Mr Snagsby": {
+        "actor": "Leslie French",
+        "imdb": "nm0294136"
+      },
+      "Sir Leicester Dedlock": {
+        "actor": "David Horne",
+        "imdb": "nm0395004"
+      },
+      "Inspector Bucket": {
+        "actor": "Richard Pearson",
+        "imdb": "nm0669363"
+      },
+      "Mrs Rouncewell": {
+        "actor": "Eileen Draycott",
+        "imdb": "nm1865010"
+      }
+    }
+  },
+  {
+    "title": "Bleak House",
     "year": 1985,
     "format": "TV Series",
-    "productionIMDB": "tt0088478",
+    "productionIMDB": "tt0088485",
+    "company": "BBC",
+    "release_date": "1985-04-10",
     "cast": {
-      "Esther Summerson": {"actor": "Suzanne Burden", "imdb": "nm0120995"},
-      "John Jarndyce": {"actor": "Denholm Elliott", "imdb": "nm0255124"},
-      "Lady Dedlock": {"actor": "Diana Rigg", "imdb": "nm0725826"},
-      "Richard Carstone": {"actor": "Philip Franks", "imdb": "nm0291082"},
-      "Ada Clare": {"actor": "Lucy Hornak", "imdb": ""}
+      "Esther Summerson": {
+        "actor": "Suzanne Burden",
+        "imdb": "nm0120936"
+      },
+      "John Jarndyce": {
+        "actor": "Denholm Elliott",
+        "imdb": "nm0001186"
+      },
+      "Lady Dedlock": {
+        "actor": "Diana Rigg",
+        "imdb": "nm0001671"
+      },
+      "Richard Carstone": {
+        "actor": "Philip Franks",
+        "imdb": "nm0291683"
+      },
+      "Ada Clare": {
+        "actor": "Lucy Hornak",
+        "imdb": "nm0394941"
+      },
+      "William Guppy": {
+        "actor": "Jonathan Moore",
+        "imdb": "nm1400930"
+      },
+      "Jo": {
+        "actor": "Chris Pitt",
+        "imdb": "nm0685832"
+      },
+      "Miss Flite": {
+        "actor": "Sylvia Coleridge",
+        "imdb": "nm0171282"
+      },
+      "Sir Leicester Dedlock": {
+        "actor": "Robin Bailey",
+        "imdb": "nm0047467"
+      },
+      "Krook": {
+        "actor": "Bernard Hepton",
+        "imdb": "nm0378404"
+      },
+      "Mr Tulkinghorn": {
+        "actor": "Peter Vaughan",
+        "imdb": "nm0891092"
+      },
+      "Allan Woodcourt": {
+        "actor": "Brian Deacon",
+        "imdb": "nm0212567"
+      },
+      "Harold Skimpole": {
+        "actor": "T.P. McKenna",
+        "imdb": "nm0571435"
+      }
     }
   },
   {
@@ -17,13 +205,69 @@
     "year": 2005,
     "format": "TV Series",
     "productionIMDB": "tt0442632",
+    "company": "BBC; WGBH Boston; Deep Indigo Productions",
+    "release_date": "2005-10-27",
     "cast": {
-      "Esther Summerson": {"actor": "Anna Maxwell Martin", "imdb": "nm0552509"},
-      "John Jarndyce": {"actor": "Denis Lawson", "imdb": "nm0493200"},
-      "Lady Dedlock": {"actor": "Gillian Anderson", "imdb": "nm0000096"},
-      "Richard Carstone": {"actor": "Patrick Kennedy", "imdb": "nm0448124"},
-      "Ada Clare": {"actor": "Carey Mulligan", "imdb": "nm1659547"}
+      "Esther Summerson": {
+        "actor": "Anna Maxwell Martin",
+        "imdb": "nm1269412"
+      },
+      "John Jarndyce": {
+        "actor": "Denis Lawson",
+        "imdb": "nm0493200"
+      },
+      "Lady Dedlock": {
+        "actor": "Gillian Anderson",
+        "imdb": "nm0000096"
+      },
+      "Richard Carstone": {
+        "actor": "Patrick Kennedy",
+        "imdb": "nm1171145"
+      },
+      "Ada Clare": {
+        "actor": "Carey Mulligan",
+        "imdb": "nm1659547"
+      },
+      "William Guppy": {
+        "actor": "Burn Gorman",
+        "imdb": "nm1218607"
+      },
+      "Mr Tulkinghorn": {
+        "actor": "Charles Dance",
+        "imdb": "nm0001097"
+      },
+      "Sir Leicester Dedlock": {
+        "actor": "Timothy West",
+        "imdb": "nm0922367"
+      },
+      "Sergeant George": {
+        "actor": "Hugo Speer",
+        "imdb": "nm0817563"
+      },
+      "Allan Woodcourt": {
+        "actor": "Richard Harrington",
+        "imdb": "nm0364348"
+      },
+      "Inspector Bucket": {
+        "actor": "Alun Armstrong",
+        "imdb": "nm0035605"
+      },
+      "Harold Skimpole": {
+        "actor": "Nathaniel Parker",
+        "imdb": "nm0662511"
+      },
+      "Krook": {
+        "actor": "Johnny Vegas",
+        "imdb": "nm0891943"
+      },
+      "Miss Flite": {
+        "actor": "Pauline Collins",
+        "imdb": "nm0172604"
+      },
+      "Jo": {
+        "actor": "Harry Eden",
+        "imdb": "nm1002662"
+      }
     }
   }
 ]
-

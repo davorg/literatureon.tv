@@ -110,6 +110,7 @@ method process_resource {
     my %index_vars = (
       $_ => $rs,
       current_section => $_,
+      on_section_index => 1,
       seo => $self->page_metadata(
         path => "/$_/",
         name => $section_name,
@@ -119,6 +120,21 @@ method process_resource {
       ),
     );
     $index_vars{actor_groups} = $self->actor_groups($rs) if $source eq 'Actor';
+    if ($source eq 'Author') {
+      my @authors = sort { $a->name cmp $b->name } $rs->all;
+      $index_vars{authors} = \@authors;
+      $index_vars{author_portraits} = [
+        grep { -f "static/images$_->{path}" }
+        map {
+          my $path = $_->image->{path};
+          my $thumbnail = $path =~ s/\.png$/-thumb.webp/r;
+          {
+            name => $_->name,
+            path => -f "static/images$thumbnail" ? $thumbnail : $path,
+          };
+        } @authors
+      ];
+    }
 
     $tt->process("$_.tt", \%index_vars, "$_/index.html", binmode => ':encoding(UTF-8)')
       or die $tt->error;

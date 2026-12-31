@@ -1,6 +1,6 @@
 # Literature on TV
 
-Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The checked-in catalogue has 62 works by three authors, including 12 productions of *Pride and Prejudice* and six each of *Sense and Sensibility* and *A Tale of Two Cities*. Empty cast and adaptation sections are common with the current data.
+Literature on TV is a static catalogue of literary works and their screen adaptations. Readers can browse by author, work, character, production, or actor. The catalogue includes works by Jane Austen, Anne Brontë, Charlotte Brontë, Emily Brontë, Charles Dickens, and William Shakespeare. Empty cast and adaptation sections are common with the current data.
 
 ## Build and preview
 
@@ -55,6 +55,8 @@ Point your editor or import command at that copy, then run `perl bin/build` to r
 - `ActorRole` links an actor, production, and character, with all three forming its primary key. Set its optional `name` when an adaptation renames the character, such as Lalita Bakshi for Elizabeth Bennet in *Bride and Prejudice*. Cast links still point to the shared character page. A cast import should also link each character to the production's source work through `CharacterAppearance`. `WorkProduct` and `ProductionProduct` hold Amazon ASINs.
 - Slugs are stored public URL identifiers. Populate them for new rows and check uniqueness within each section before building. [`util/make_slugs`](util/make_slugs) fills SQL `NULL` slugs from names or titles, using `title_year` for productions. It does not detect collisions or fill empty strings. Preserve existing slugs when editing display names unless a URL change is intended.
 - The SQLite schema allows missing birth dates. Actor and author JSON-LD omit dates when absent. Author portraits resolve by slug, so check the image when adding an author.
+
+The Brontë portraits are generated woodcut illustrations based on public-domain likenesses. [Charlotte by George Richmond](https://commons.wikimedia.org/wiki/File:Charlotte_Bront%C3%AB_by_George_Richmond,_1850.png), [Emily by Branwell Brontë](https://commons.wikimedia.org/wiki/File:Emily_Bront%C3%AB_by_Patrick_Branwell_Bront%C3%AB_restored.jpg), and [Anne by Charlotte Brontë](https://commons.wikimedia.org/wiki/File:AnneBronte.jpg).
 
 ### Database exports and schema changes
 

@@ -1,29 +1,110 @@
 [
   {
     "title": "Northanger Abbey",
-    "year": 1986,
-    "format": "TV Movie",
-    "productionIMDB": "tt0091655",
+    "year": 1987,
+    "format": "Film",
+    "productionIMDB": "tt0091649",
+    "company": "BBC; Arts & Entertainment Network",
+    "release_date": "1987-02-15",
     "cast": {
-      "Catherine Morland": {"actor": "Katharine Schlesinger", "imdb": "nm0772703"},
-      "Henry Tilney": {"actor": "Peter Firth", "imdb": "nm0002081"},
-      "Eleanor Tilney": {"actor": "Googie Withers", "imdb": "nm0936448"},
-      "General Tilney": {"actor": "Robert Hardy", "imdb": "nm0362735"},
-      "John Thorpe": {"actor": "Jonathan Coy", "imdb": "nm0185404"}
+      "Catherine Morland": {
+        "actor": "Katharine Schlesinger",
+        "imdb": "nm0772260"
+      },
+      "Henry Tilney": {
+        "actor": "Peter Firth",
+        "imdb": "nm0278752"
+      },
+      "Eleanor Tilney": {
+        "actor": "Ingrid Lacey",
+        "imdb": "nm0479925"
+      },
+      "General Tilney": {
+        "actor": "Robert Hardy",
+        "imdb": "nm0362735"
+      },
+      "Frederick Tilney": {
+        "actor": "Greg Hicks",
+        "imdb": "nm0382854"
+      },
+      "Isabella Thorpe": {
+        "actor": "Cassie Stuart",
+        "imdb": "nm0835662"
+      },
+      "John Thorpe": {
+        "actor": "Jonathan Coy",
+        "imdb": "nm0185329"
+      },
+      "James Morland": {
+        "actor": "Philip Bird",
+        "imdb": "nm0083431"
+      },
+      "Mr Allen": {
+        "actor": "Geoffrey Chater",
+        "imdb": "nm0154021"
+      },
+      "Mrs Allen": {
+        "actor": "Googie Withers",
+        "imdb": "nm0936727"
+      }
     }
   },
   {
     "title": "Northanger Abbey",
     "year": 2007,
-    "format": "TV Movie",
+    "format": "Film",
     "productionIMDB": "tt0844794",
+    "company": "Granada Productions; WGBH Boston",
+    "release_date": "2007-03-25",
     "cast": {
-      "Catherine Morland": {"actor": "Felicity Jones", "imdb": "nm0428065"},
-      "Henry Tilney": {"actor": "JJ Feild", "imdb": "nm0270626"},
-      "Eleanor Tilney": {"actor": "Catherine Walker", "imdb": "nm0908110"},
-      "General Tilney": {"actor": "Liam Cunningham", "imdb": "nm0192377"},
-      "John Thorpe": {"actor": "William Beck", "imdb": "nm0065059"}
+      "Catherine Morland": {
+        "actor": "Felicity Jones",
+        "imdb": "nm0428065"
+      },
+      "Henry Tilney": {
+        "actor": "JJ Feild",
+        "imdb": "nm0270625"
+      },
+      "Eleanor Tilney": {
+        "actor": "Catherine Walker",
+        "imdb": "nm1254152"
+      },
+      "General Tilney": {
+        "actor": "Liam Cunningham",
+        "imdb": "nm0192377"
+      },
+      "Frederick Tilney": {
+        "actor": "Mark Dymond",
+        "imdb": "nm0245925"
+      },
+      "Isabella Thorpe": {
+        "actor": "Carey Mulligan",
+        "imdb": "nm1659547"
+      },
+      "John Thorpe": {
+        "actor": "William Beck",
+        "imdb": "nm0065307"
+      },
+      "James Morland": {
+        "actor": "Hugh O'Conor",
+        "imdb": "nm0640560"
+      },
+      "Mr Allen": {
+        "actor": "Desmond Barrit",
+        "imdb": "nm0057595"
+      },
+      "Mrs Allen": {
+        "actor": "Sylvestra Le Touzel",
+        "imdb": "nm0494649"
+      },
+      "Mr Morland": {
+        "actor": "Gerry O'Brien",
+        "imdb": "nm0639569"
+      },
+      "Mrs Morland": {
+        "actor": "Julia Dearden",
+        "imdb": "nm0213140"
+      }
     }
   }
 ]
-

@@ -4,18 +4,197 @@
     "year": 1935,
     "format": "Film",
     "productionIMDB": "tt0026714",
+    "company": "Warner Bros. Pictures",
+    "release_date": "1935-10-30",
     "cast": {
-      "Oberon": {"actor": "Victor Jory", "imdb": "nm0430229"},
-      "Titania": {"actor": "Anita Louise", "imdb": "nm0522455"},
-      "Puck": {"actor": "Mickey Rooney", "imdb": "nm0001682"},
-      "Hermia": {"actor": "Olivia de Havilland", "imdb": "nm0000014"},
-      "Lysander": {"actor": "Dick Powell", "imdb": "nm0694090"},
-      "Demetrius": {"actor": "Ross Alexander", "imdb": "nm0018551"},
-      "Helena": {"actor": "Jean Muir", "imdb": "nm0610967"},
-      "Theseus": {"actor": "Ian Hunter", "imdb": "nm0402995"},
-      "Hippolyta": {"actor": "Verree Teasdale", "imdb": "nm0853136"},
-      "Bottom": {"actor": "James Cagney", "imdb": "nm0000010"},
-      "Quince": {"actor": "Frank McHugh", "imdb": "nm0570373"}
+      "Oberon": {
+        "actor": "Victor Jory",
+        "imdb": "nm0430460"
+      },
+      "Titania": {
+        "actor": "Anita Louise",
+        "imdb": "nm0521937"
+      },
+      "Puck": {
+        "actor": "Mickey Rooney",
+        "imdb": "nm0001682"
+      },
+      "Hermia": {
+        "actor": "Olivia de Havilland",
+        "imdb": "nm0000014"
+      },
+      "Lysander": {
+        "actor": "Dick Powell",
+        "imdb": "nm0694090"
+      },
+      "Demetrius": {
+        "actor": "Ross Alexander",
+        "imdb": "nm0018717"
+      },
+      "Helena": {
+        "actor": "Jean Muir",
+        "imdb": "nm0611368"
+      },
+      "Theseus": {
+        "actor": "Ian Hunter",
+        "imdb": "nm0402842"
+      },
+      "Hippolyta": {
+        "actor": "Verree Teasdale",
+        "imdb": "nm0853623"
+      },
+      "Nick Bottom": {
+        "actor": "James Cagney",
+        "imdb": "nm0000010"
+      },
+      "Peter Quince": {
+        "actor": "Frank McHugh",
+        "imdb": "nm0570451"
+      },
+      "Egeus": {
+        "actor": "Grant Mitchell",
+        "imdb": "nm0593372"
+      },
+      "Philostrate": {
+        "actor": "Hobart Cavanaugh",
+        "imdb": "nm0146928"
+      },
+      "Francis Flute": {
+        "actor": "Joe E. Brown",
+        "imdb": "nm0113873"
+      }
+    }
+  },
+  {
+    "title": "A Midsummer Night's Dream",
+    "year": 1968,
+    "format": "Film",
+    "productionIMDB": "tt0063297",
+    "company": "Royal Shakespeare Company; Filmways",
+    "release_date": "1969-01-30",
+    "cast": {
+      "Oberon": {
+        "actor": "Ian Richardson",
+        "imdb": "nm0007183"
+      },
+      "Titania": {
+        "actor": "Judi Dench",
+        "imdb": "nm0001132"
+      },
+      "Puck": {
+        "actor": "Ian Holm",
+        "imdb": "nm0000453"
+      },
+      "Hermia": {
+        "actor": "Helen Mirren",
+        "imdb": "nm0000545"
+      },
+      "Lysander": {
+        "actor": "David Warner",
+        "imdb": "nm0001831"
+      },
+      "Demetrius": {
+        "actor": "Michael Jayston",
+        "imdb": "nm0419785"
+      },
+      "Helena": {
+        "actor": "Diana Rigg",
+        "imdb": "nm0001671"
+      },
+      "Theseus": {
+        "actor": "Derek Godfrey",
+        "imdb": "nm0323974"
+      },
+      "Hippolyta": {
+        "actor": "Barbara Jefford",
+        "imdb": "nm0420266"
+      },
+      "Nick Bottom": {
+        "actor": "Paul Rogers",
+        "imdb": "nm0737121"
+      },
+      "Peter Quince": {
+        "actor": "Sebastian Shaw",
+        "imdb": "nm0789970"
+      },
+      "Egeus": {
+        "actor": "Nicholas Selby",
+        "imdb": "nm0782997"
+      },
+      "Philostrate": {
+        "actor": "Hugh Sullivan",
+        "imdb": "nm0838098"
+      },
+      "Francis Flute": {
+        "actor": "John Normington",
+        "imdb": "nm0635712"
+      }
+    }
+  },
+  {
+    "title": "A Midsummer Night's Dream",
+    "year": 1981,
+    "format": "Film",
+    "productionIMDB": "tt0082746",
+    "company": "BBC; Time-Life Television",
+    "release_date": "1981-12-13",
+    "cast": {
+      "Oberon": {
+        "actor": "Peter McEnery",
+        "imdb": "nm0568493"
+      },
+      "Titania": {
+        "actor": "Helen Mirren",
+        "imdb": "nm0000545"
+      },
+      "Puck": {
+        "actor": "Phil Daniels",
+        "imdb": "nm0200057"
+      },
+      "Hermia": {
+        "actor": "Pippa Guard",
+        "imdb": "nm0345305"
+      },
+      "Lysander": {
+        "actor": "Robert Lindsay",
+        "imdb": "nm0512305"
+      },
+      "Demetrius": {
+        "actor": "Nicky Henson",
+        "imdb": "nm0378237"
+      },
+      "Helena": {
+        "actor": "Cherith Mellor",
+        "imdb": "nm0578106"
+      },
+      "Theseus": {
+        "actor": "Nigel Davenport",
+        "imdb": "nm0202638"
+      },
+      "Hippolyta": {
+        "actor": "Estelle Kohler",
+        "imdb": "nm0463262"
+      },
+      "Nick Bottom": {
+        "actor": "Brian Glover",
+        "imdb": "nm0323093"
+      },
+      "Peter Quince": {
+        "actor": "Geoffrey Palmer",
+        "imdb": "nm0658244"
+      },
+      "Egeus": {
+        "actor": "Geoffrey Lumsden",
+        "imdb": "nm0525966"
+      },
+      "Philostrate": {
+        "actor": "Hugh Quarshie",
+        "imdb": "nm0702934"
+      },
+      "Francis Flute": {
+        "actor": "John Fowler",
+        "imdb": "nm0288739"
+      }
     }
   },
   {
@@ -23,19 +202,256 @@
     "year": 1999,
     "format": "Film",
     "productionIMDB": "tt0140379",
+    "company": "Fox Searchlight Pictures; New Regency Productions",
+    "release_date": "1999-05-14",
     "cast": {
-      "Oberon": {"actor": "Rupert Everett", "imdb": "nm0000380"},
-      "Titania": {"actor": "Michelle Pfeiffer", "imdb": "nm0000201"},
-      "Puck": {"actor": "Stanley Tucci", "imdb": "nm0001804"},
-      "Hermia": {"actor": "Anna Friel", "imdb": "nm0001241"},
-      "Lysander": {"actor": "Dominic West", "imdb": "nm0922035"},
-      "Demetrius": {"actor": "Christian Bale", "imdb": "nm0000288"},
-      "Helena": {"actor": "Calista Flockhart", "imdb": "nm0001222"},
-      "Theseus": {"actor": "David Strathairn", "imdb": "nm0000657"},
-      "Hippolyta": {"actor": "Sophie Marceau", "imdb": "nm0000521"},
-      "Bottom": {"actor": "Kevin Kline", "imdb": "nm0000177"},
-      "Quince": {"actor": "Roger Rees", "imdb": "nm0715953"}
+      "Oberon": {
+        "actor": "Rupert Everett",
+        "imdb": "nm0000391"
+      },
+      "Titania": {
+        "actor": "Michelle Pfeiffer",
+        "imdb": "nm0000201"
+      },
+      "Puck": {
+        "actor": "Stanley Tucci",
+        "imdb": "nm0001804"
+      },
+      "Hermia": {
+        "actor": "Anna Friel",
+        "imdb": "nm0295484"
+      },
+      "Lysander": {
+        "actor": "Dominic West",
+        "imdb": "nm0922035"
+      },
+      "Demetrius": {
+        "actor": "Christian Bale",
+        "imdb": "nm0000288"
+      },
+      "Helena": {
+        "actor": "Calista Flockhart",
+        "imdb": "nm0001222"
+      },
+      "Theseus": {
+        "actor": "David Strathairn",
+        "imdb": "nm0000657"
+      },
+      "Hippolyta": {
+        "actor": "Sophie Marceau",
+        "imdb": "nm0000521"
+      },
+      "Nick Bottom": {
+        "actor": "Kevin Kline",
+        "imdb": "nm0000177"
+      },
+      "Peter Quince": {
+        "actor": "Roger Rees",
+        "imdb": "nm0715953"
+      },
+      "Egeus": {
+        "actor": "Bernard Hill",
+        "imdb": "nm0384060"
+      },
+      "Philostrate": {
+        "actor": "John Sessions",
+        "imdb": "nm0785938"
+      },
+      "Francis Flute": {
+        "actor": "Sam Rockwell",
+        "imdb": "nm0005377"
+      }
+    }
+  },
+  {
+    "title": "A Midsummer Night's Dream",
+    "year": 2016,
+    "format": "Film",
+    "productionIMDB": "tt5051278",
+    "company": "BBC Cymru Wales; BBC Worldwide",
+    "release_date": "2016-05-30",
+    "cast": {
+      "Oberon": {
+        "actor": "Nonso Anozie",
+        "imdb": "nm1996829"
+      },
+      "Titania": {
+        "actor": "Maxine Peake",
+        "imdb": "nm0668845"
+      },
+      "Puck": {
+        "actor": "Hiran Abeysekera",
+        "imdb": "nm6596279"
+      },
+      "Hermia": {
+        "actor": "Prisca Bakare",
+        "imdb": "nm7605340"
+      },
+      "Lysander": {
+        "actor": "Matthew Tennyson",
+        "imdb": "nm2046894"
+      },
+      "Demetrius": {
+        "actor": "Paapa Essiedu",
+        "imdb": "nm5469396"
+      },
+      "Helena": {
+        "actor": "Kate Kennedy",
+        "imdb": "nm7092415"
+      },
+      "Theseus": {
+        "actor": "John Hannah",
+        "imdb": "nm0001314"
+      },
+      "Hippolyta": {
+        "actor": "Eleanor Matsuura",
+        "imdb": "nm1915282"
+      },
+      "Nick Bottom": {
+        "actor": "Matt Lucas",
+        "imdb": "nm0524240"
+      },
+      "Peter Quince": {
+        "actor": "Elaine Paige",
+        "imdb": "nm0656704",
+        "credited_as": "Mistress Quince"
+      },
+      "Egeus": {
+        "actor": "Colin McFarlane",
+        "imdb": "nm0568801"
+      },
+      "Philostrate": {
+        "actor": "Elliot Levey",
+        "imdb": "nm0505404"
+      },
+      "Francis Flute": {
+        "actor": "Fisayo Akinade",
+        "imdb": "nm6160535"
+      }
+    }
+  },
+  {
+    "title": "A Midsummer Night's Dream",
+    "year": 2017,
+    "format": "Film",
+    "productionIMDB": "tt5659816",
+    "company": "5B Productions; Empyrean Pictures",
+    "release_date": "2018-07-13",
+    "cast": {
+      "Oberon": {
+        "actor": "Saul Williams",
+        "imdb": "nm0931654"
+      },
+      "Titania": {
+        "actor": "Mia Doi Todd",
+        "imdb": "nm3686415"
+      },
+      "Puck": {
+        "actor": "Avan Jogia",
+        "imdb": "nm2240326"
+      },
+      "Hermia": {
+        "actor": "Rachael Leigh Cook",
+        "imdb": "nm0000337"
+      },
+      "Lysander": {
+        "actor": "Hamish Linklater",
+        "imdb": "nm0512934"
+      },
+      "Demetrius": {
+        "actor": "Finn Wittrock",
+        "imdb": "nm1587729"
+      },
+      "Helena": {
+        "actor": "Lily Rabe",
+        "imdb": "nm1143816"
+      },
+      "Theseus": {
+        "actor": "Ted Levine",
+        "imdb": "nm0505971"
+      },
+      "Hippolyta": {
+        "actor": "Paz de la Huerta",
+        "imdb": "nm0209289"
+      },
+      "Nick Bottom": {
+        "actor": "Fran Kranz",
+        "imdb": "nm0469823"
+      },
+      "Peter Quince": {
+        "actor": "Charity Wakefield",
+        "imdb": "nm1564421"
+      },
+      "Egeus": {
+        "actor": "Alan Blumenfeld",
+        "imdb": "nm0089781"
+      },
+      "Francis Flute": {
+        "actor": "Justine Lupe",
+        "imdb": "nm4419771"
+      }
+    }
+  },
+  {
+    "title": "A Midsummer Night's Dream",
+    "year": 2019,
+    "format": "Film",
+    "productionIMDB": "tt10384514",
+    "company": "London Theatre Company; National Theatre Live",
+    "release_date": "2019-10-17",
+    "cast": {
+      "Oberon": {
+        "actor": "Oliver Chris",
+        "imdb": "nm0159631"
+      },
+      "Titania": {
+        "actor": "Gwendoline Christie",
+        "imdb": "nm3729225"
+      },
+      "Puck": {
+        "actor": "David Moorst",
+        "imdb": "nm6914709"
+      },
+      "Hermia": {
+        "actor": "Isis Hainsworth",
+        "imdb": "nm8365231"
+      },
+      "Lysander": {
+        "actor": "Kit Young",
+        "imdb": "nm3315947"
+      },
+      "Demetrius": {
+        "actor": "Paul Adeyefa",
+        "imdb": "nm7115340"
+      },
+      "Helena": {
+        "actor": "Tessa Bonham Jones",
+        "imdb": "nm3387113"
+      },
+      "Theseus": {
+        "actor": "Oliver Chris",
+        "imdb": "nm0159631"
+      },
+      "Hippolyta": {
+        "actor": "Gwendoline Christie",
+        "imdb": "nm3729225"
+      },
+      "Nick Bottom": {
+        "actor": "Hammed Animashaun",
+        "imdb": "nm4410234"
+      },
+      "Peter Quince": {
+        "actor": "Felicity Montagu",
+        "imdb": "nm0598748"
+      },
+      "Egeus": {
+        "actor": "Kevin McMonagle",
+        "imdb": "nm0573379"
+      },
+      "Philostrate": {
+        "actor": "David Moorst",
+        "imdb": "nm6914709"
+      }
     }
   }
 ]
-
