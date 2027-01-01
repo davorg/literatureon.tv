@@ -16,10 +16,10 @@
 [% actor.biography | html_para %]
 </div>
 [% END -%]
-[% IF actor.related_resultset('actor_roles').count %]
+[% IF roles.size %]
 <h3>Roles</h3>
 <ul>
-[% FOREACH r IN actor.actor_roles %]
+[% FOREACH r IN roles %]
 <li>Played [% INCLUDE cast_character.tt role=r %] in
 <a href="/productions/[% r.production.slug %]">[% r.production.title %]</a>
 ([% r.production.description %])</li>

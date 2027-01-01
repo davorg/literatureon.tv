@@ -1,7 +1,7 @@
 [% title = 'Characters' -%]
 
 <ul>
-[% FOREACH ch IN characters.all.sort('name')-%]
+[% FOREACH ch IN characters -%]
 <li><a href="/characters/[% ch.slug %]/">[% ch.name %]</a></li>
 [% END -%]
 </ul>

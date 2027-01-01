@@ -5,12 +5,15 @@ use experimental 'class';
 
 class Literature;
 
-use feature qw(fc say);
+use feature 'say';
 
 use Template;
 use File::Copy::Recursive 'dircopy';
 use Time::Piece;
-use Unicode::Normalize qw(NFD);
+use Literature::DisplayOrder qw(
+  alphabetical_key by_name by_title by_publication by_release
+  cast_by_character roles_by_release
+);
 use Literature::PageMetadata;
 use Literature::Schema;
 
@@ -79,9 +82,7 @@ method page_metadata (%fields) {
 
 method actor_groups ($actors) {
   my @actors = map {
-    my $name_key = fc(NFD($_->name));
-    $name_key =~ s/\pM//g;
-    [$name_key, $_];
+    [alphabetical_key($_->name), $_];
   } $actors->all;
   return [] unless @actors;
 
@@ -105,7 +106,7 @@ method process_resource {
     my $singular = s/s$//r;
     my ($source, $section_name, $summary) = @{$resources{$_}};
 
-    my $rs = $schema->resultset($source);
+    my $rs = $schema->resultset($source)->search_rs({}, { order_by => 'me.id' });
 
     my %index_vars = (
       $_ => $rs,
@@ -121,7 +122,7 @@ method process_resource {
     );
     $index_vars{actor_groups} = $self->actor_groups($rs) if $source eq 'Actor';
     if ($source eq 'Author') {
-      my @authors = sort { $a->name cmp $b->name } $rs->all;
+      my @authors = by_name($rs->all);
       $index_vars{authors} = \@authors;
       $index_vars{author_portraits} = [
         grep { -f "static/images$_->{path}" }
@@ -135,6 +136,9 @@ method process_resource {
         } @authors
       ];
     }
+    $index_vars{characters} = [by_name($rs->all)] if $source eq 'Character';
+    $index_vars{works} = [by_title($rs->all)] if $source eq 'Work';
+    $index_vars{productions} = [by_release($rs->all)] if $source eq 'Production';
 
     $tt->process("$_.tt", \%index_vars, "$_/index.html", binmode => ':encoding(UTF-8)')
       or die $tt->error;
@@ -151,6 +155,29 @@ method process_resource {
 
       if ($obj->can('products')) {
         $tt_vars->{products} = $obj->products(3);
+      }
+
+      if ($singular eq 'actor' || $singular eq 'character') {
+        my $roles = $obj->related_resultset('actor_roles')->search_rs(
+          {}, { prefetch => ['character', 'actor', { production => 'work' }] },
+        );
+        $tt_vars->{roles} = [roles_by_release($roles->all)];
+      }
+
+      if ($singular eq 'author' || $singular eq 'character') {
+        $tt_vars->{works} = [by_publication($obj->works->all)];
+      }
+
+      if ($singular eq 'work') {
+        $tt_vars->{characters} = [by_name($obj->characters->all)];
+        $tt_vars->{productions} = [by_release($obj->productions->all)];
+      }
+
+      if ($singular eq 'production') {
+        my $roles = $obj->related_resultset('actor_roles')->search_rs(
+          {}, { prefetch => [qw(character actor)] },
+        );
+        $tt_vars->{cast} = [cast_by_character($roles->all)];
       }
 
       if ($singular eq 'author') {

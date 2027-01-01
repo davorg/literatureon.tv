@@ -2,7 +2,7 @@
 
 <p class="detail-type">Work</p>
 
-<p>By [% FOR a IN work.authors; '<a href="/authors/'; a.slug; '/">'; a.name; '</a> '; END %]</p>
+<p>By [% FOR a IN work.ordered_authors; '<a href="/authors/'; a.slug; '/">'; a.name; '</a> '; END %]</p>
 [% IF work.synopsis -%]
 <div class="synopsis">
 <h3>Synopsis</h3>
@@ -10,9 +10,9 @@
 </div>
 [% END -%]
 <h3>Characters</h3>
-[% IF work.characters.size %]
+[% IF characters.size %]
 <ul>
-[% FOR ch IN work.characters %]
+[% FOR ch IN characters %]
 <li><a href="/characters/[% ch.slug %]/">[% ch.name %]</a></li>
 [% END %]
 </ul>
@@ -20,14 +20,13 @@
 <p>No characters found.</p>
 [% END %]
 <h3>Productions</h3>
-[% productions = work.related_resultset('productions').search_rs({}, { order_by = 'year' }) -%]
 [% year_counts = {} -%]
-[% FOREACH production IN productions.all -%]
+[% FOREACH production IN productions -%]
 [% year = production.year; year_counts.$year = (year_counts.$year OR 0) + 1 -%]
 [% END -%]
-[% IF productions.count %]
+[% IF productions.size %]
 <ul>
-[% FOR p IN productions.all %]
+[% FOR p IN productions %]
 [% year = p.year -%]
 <li><a href="/productions/[% p.slug %]/">[% year %][% IF p.title != work.title %] ([% p.title | html %])[% ELSIF year_counts.$year > 1 %] ([% p.made_by OR p.type | html %])[% END %]</a></li>
 [% END %]

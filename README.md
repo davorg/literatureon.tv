@@ -34,6 +34,8 @@ Open `http://localhost:8000/`. Serve `docs/` at the root because site links and 
 
 The generator passes result sets to index templates and row objects to detail templates, where relationships supply the cross-links. Detail pages live at `/<section>/<slug>/` and are stored as `docs/<section>/<slug>/index.html`. The sitemap uses the same routes and stamps every entry with the local build date. Product helpers pick up to three Amazon ASINs from related records and shuffle the candidates, so product order can change between builds.
 
+Production lists, actor roles, character casting histories, and cast matrix columns run oldest first. Within a release year, versions with exact dates come before versions known only by year. Authors’ works and characters’ appearances follow publication date, with undated works last. Name and title indexes are alphabetical, and production casts are alphabetical by character, then actor. The homepage’s recent productions run newest first.
+
 [`lib/Literature/PageMetadata.pm`](lib/Literature/PageMetadata.pm) supplies canonical URLs, descriptions, social tags, and JSON-LD to the shared page wrapper. The home page describes the site, section pages describe collections, and detail pages nest catalogue entities from the corresponding result classes.
 
 ## Maintaining catalogue data
@@ -50,6 +52,7 @@ export PERL5LIB=lib
 Point your editor or import command at that copy, then run `perl bin/build` to render it. Building from the repository root still writes to `docs/`. For a baseline build with an isolated output tree, extract the tracked checkout using `git archive HEAD` into a temporary directory and run the build there. If you are testing uncommitted source changes in isolation, copy the relevant inputs into that directory first.
 
 - `Author` and `Work` are linked through `AuthorWork`. `Character` and `Work` are linked through `CharacterAppearance`.
+- For catalogue progress counts, a work with any `CharacterAppearance` rows counts as researched. Characters can be catalogued from the source work before any productions are listed.
 - Every `Production` belongs to a `Work`. A missing production title falls back to the work title. Use `Film` or `TV Series` for production types that map to JSON-LD. A work type is `Book` or `Play`.
 - Set `Work.no_known_screen_adaptation` to `1` when research turns up no film or television adaptation. With no productions listed, the work page distinguishes this from an empty catalogue entry. If a production is added, the page shows the production list.
 - `Production.release_date` records the first documented regular public release or broadcast as a `YYYY-MM-DD` date. Leave it blank when the day is unknown. The home page shows up to three dated productions, newest first, and excludes future releases.

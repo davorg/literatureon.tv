@@ -4,12 +4,12 @@
 
 [% IF character.imdb %]<p><a href="http://imdb.com/character/[% character.imdb %]">[% character.name %] on IMDB</a></p>[% END %]
 <h3>Appearances</h3>
-[% IF character.related_resultset('character_appearances').count -%]
+[% IF works.size -%]
 <ul>
-[% FOR w IN character.works %]
+[% FOR w IN works %]
 <li><a href="/works/[% w.slug %]/">[% w.title %]</a>
 by
-[% FOR au IN w.authors %]
+[% FOR au IN w.ordered_authors %]
 <a href="/authors/[% au.slug %]/">[% au.name %]</a>
 [% END %]
 </li>
@@ -20,9 +20,9 @@ by
 [% END %]
 
 <h3>Played By</h3>
-[% IF character.related_resultset('actor_roles').count %]
+[% IF roles.size %]
 <ul>
-[% FOR r IN character.actor_roles %]
+[% FOR r IN roles %]
 <li><a href="/actors/[% r.actor.slug %]/">[% r.actor.name %]</a>[% IF r.name %] as [% r.name %][% END %] in
 <a href="/productions/[% r.production.slug %]/">[% r.production.title %]
   ([% r.production.description %])</a></li>

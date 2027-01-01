@@ -199,7 +199,13 @@ __PACKAGE__->many_to_many("characters", "character_appearances", "character");
 
 with 'Literature::Role::HasSlug', 'Literature::Role::HasProducts', 'MooX::Role::JSON_LD';
 
+use Literature::DisplayOrder qw(by_name by_release);
+
 sub slug_cols { return qw[title]; }
+
+sub ordered_authors {
+  return [by_name($_[0]->authors->all)];
+}
 
 sub json_ld_type { $_[0]->type || 'CreativeWork' }
 sub json_ld_fields { [
@@ -235,7 +241,7 @@ sub cast_matrix {
 
   my $roles = $self->result_source->schema->resultset('ActorRole')->search(
     { 'production.work' => $self->id },
-    { prefetch => [qw(production character actor)] },
+    { prefetch => ['character', 'actor', { production => 'work' }] },
   );
 
   my (%productions, %characters, %cast);
@@ -250,19 +256,15 @@ sub cast_matrix {
 
   return unless %productions;
 
-  my @productions = sort {
-    ($a->year // 0) <=> ($b->year // 0) || $a->title cmp $b->title || $a->id <=> $b->id
-  } values %productions;
-  my @characters = sort {
-    $a->name cmp $b->name || $a->id <=> $b->id
-  } values %characters;
+  my @productions = by_release(values %productions);
+  my @characters = by_name(values %characters);
 
   my @rows;
   for my $character (@characters) {
     my @cells;
     for my $production (@productions) {
       my $actors = $cast{$character->id}{$production->id} // [];
-      push @cells, [sort { $a->name cmp $b->name || $a->id <=> $b->id } @$actors];
+      push @cells, [by_name(@$actors)];
     }
     push @rows, { character => $character, cells => \@cells };
   }

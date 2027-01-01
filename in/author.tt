@@ -14,11 +14,10 @@
 </div>
 [% END -%]
 <h3>Works</h3>
-[% works = author.works_rs.search_rs({}, { order_by = 'published' }) -%]
-[% IF works.count %]
+[% IF works.size %]
 <ul>
-[% FOR w IN works.all %]
-<li><a href="/works/[% w.slug %]/">[% w.title %] ([% w.published.strftime('%Y') %])</a></li>
+[% FOR w IN works %]
+<li><a href="/works/[% w.slug %]/">[% w.title %][% IF w.published %] ([% w.published.strftime('%Y') %])[% END %]</a></li>
 [% END %]
 </ul>
 [% ELSE %]

@@ -8,10 +8,10 @@
     </tr>
   </thead>
   <tbody class="table-group-divider">
-[% FOREACH work IN works.all.sort('title')-%]
+[% FOREACH work IN works -%]
     <tr>
       <td><a href="/works/[% work.slug %]/">[% work.title %]</a></td>
-      <td>[% FOREACH a IN work.authors; a.name; ' '; END %]</td>
+      <td>[% FOREACH a IN work.ordered_authors; a.name; ' '; END %]</td>
     </tr>
 [% END -%]
   </tbody>

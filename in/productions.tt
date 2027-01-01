@@ -1,7 +1,7 @@
 [% title = 'Productions' -%]
 
 <ul>
-[% FOREACH p IN productions.all.sort('year', 'title')-%]
+[% FOREACH p IN productions -%]
 <li><a href="/productions/[% p.slug %]/">[% p.title %]</a>
       ([% p.description %])</li>
 [% END -%]
