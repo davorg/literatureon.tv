@@ -3,12 +3,14 @@ package Literature::Role::HasProducts;
 use Moose::Role;
 use List::Util qw(shuffle uniqstr);
 
+use constant PRODUCT_COUNT => 4;
+
 # Each consumer supplies DBIC relationship paths to the product rows.
 requires 'product_paths';
 
 sub products {
   my ($self, $count) = @_;
-  $count //= 3;
+  $count //= PRODUCT_COUNT;
   return [] if $count <= 0;
 
   my @asins = map { $self->_product_asins(@$_) } $self->product_paths;
