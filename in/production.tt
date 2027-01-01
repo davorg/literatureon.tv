@@ -2,9 +2,29 @@
 
 <p class="detail-type">Production</p>
 
-<p>[% production.description | html %]</p>
+[% IF production.year OR production.format OR production.release_outlet OR production.made_by OR production.release_date -%]
+<dl class="row">
+[% IF production.year -%]
+  <dt class="col-sm-4">Year</dt>
+  <dd class="col-sm-8">[% production.year %]</dd>
+[% END -%]
+[% IF production.format -%]
+  <dt class="col-sm-4">Format</dt>
+  <dd class="col-sm-8">[% production.format | html %]</dd>
+[% END -%]
+[% IF production.release_outlet -%]
+  <dt class="col-sm-4">First UK release outlet</dt>
+  <dd class="col-sm-8">[% production.release_outlet | html %]</dd>
+[% END -%]
+[% IF production.made_by -%]
+  <dt class="col-sm-4">Produced by</dt>
+  <dd class="col-sm-8">[% production.made_by | html %]</dd>
+[% END -%]
 [% IF production.release_date -%]
-<p>Released <time datetime="[% production.release_date.ymd %]">[% production.release_date.strftime('%e %B %Y') %]</time></p>
+  <dt class="col-sm-4">Release date</dt>
+  <dd class="col-sm-8"><time datetime="[% production.release_date.ymd %]">[% production.release_date.strftime('%e %B %Y') %]</time></dd>
+[% END -%]
+</dl>
 [% END -%]
 <p>Based on
 <a href="/works/[% production.work.slug %]/">[% production.work.title %]</a> by
@@ -12,7 +32,9 @@
 <a href="/authors/[% a.slug %]/">[% a.name %]</a>
 [% END %]</p>
 
-<p><a href="http://imdb.com/title/[% production.imdb %]">[% production.title %] on IMDB</a></p>
+[% IF production.imdb -%]
+<p><a href="https://www.imdb.com/title/[% production.imdb %]/">[% production.title | html %] on IMDb</a></p>
+[% END -%]
 
 <h3>Cast</h3>
 [% IF cast.size %]

@@ -5,7 +5,7 @@
       <article class="production-card">
         <a href="/productions/[% production.slug %]/">
           <h3>[% production.title | html %]</h3>
-          <p>[% production.type | html %] · <time datetime="[% production.release_date.ymd %]">[% production.release_date.strftime('%e %B %Y') %]</time></p>
+          <p>[% IF production.release_label %][% production.release_label | html %] · [% END %]<time datetime="[% production.release_date.ymd %]">[% production.release_date.strftime('%e %B %Y') %]</time></p>
         </a>
       </article>
 [% END -%]

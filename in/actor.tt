@@ -21,8 +21,7 @@
 <ul>
 [% FOREACH r IN roles %]
 <li>Played [% INCLUDE cast_character.tt role=r %] in
-<a href="/productions/[% r.production.slug %]">[% r.production.title %]</a>
-([% r.production.description %])</li>
+<a href="/productions/[% r.production.slug %]/">[% r.production.title | html %]</a>[% IF r.production.display_label %] ([% r.production.display_label | html %])[% END %]</li>
 [% END %]
 </ul>
 [% ELSE %]

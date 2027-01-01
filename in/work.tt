@@ -20,15 +20,10 @@
 <p>No characters found.</p>
 [% END %]
 <h3>Productions</h3>
-[% year_counts = {} -%]
-[% FOREACH production IN productions -%]
-[% year = production.year; year_counts.$year = (year_counts.$year OR 0) + 1 -%]
-[% END -%]
 [% IF productions.size %]
 <ul>
 [% FOR p IN productions %]
-[% year = p.year -%]
-<li><a href="/productions/[% p.slug %]/">[% year %][% IF p.title != work.title %] ([% p.title | html %])[% ELSIF year_counts.$year > 1 %] ([% p.made_by OR p.type | html %])[% END %]</a></li>
+<li><a href="/productions/[% p.slug %]/">[% IF p.title != work.title OR !p.display_label %][% p.title | html %][% IF p.display_label %] ([% p.display_label | html %])[% END %][% ELSE %][% p.display_label | html %][% END %]</a></li>
 [% END %]
 </ul>
 [% ELSIF work.no_known_screen_adaptation %]

@@ -97,6 +97,16 @@ __PACKAGE__->table("production");
   data_type: 'date'
   is_nullable: 1
 
+=head2 format
+
+  data_type: 'text'
+  is_nullable: 1
+
+=head2 release_outlet
+
+  data_type: 'text'
+  is_nullable: 1
+
 =cut
 
 __PACKAGE__->add_columns(
@@ -133,6 +143,10 @@ __PACKAGE__->add_columns(
   { data_type => "char", is_nullable => 1, size => 15 },
   "release_date",
   { data_type => "date", is_nullable => 1 },
+  "format",
+  { data_type => "text", is_nullable => 1 },
+  "release_outlet",
+  { data_type => "text", is_nullable => 1 },
 );
 
 =head1 PRIMARY KEY
@@ -195,8 +209,8 @@ __PACKAGE__->belongs_to(
 );
 
 
-# Created by DBIx::Class::Schema::Loader v0.07053 @ 2026-12-28 16:09:26
-# DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:yXMFvuaZntUFgsYSXHgPBQ
+# Created by DBIx::Class::Schema::Loader v0.07053 @ 2027-01-01 13:51:40
+# DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:cNf8DWWcfLb0lCby2hfwiA
 
 __PACKAGE__->many_to_many( actors => 'actor_roles', 'actor' );
 
@@ -240,7 +254,7 @@ sub seo_summary {
   my $work = $self->work;
   my @authors = map { $_->name } $work->authors->all;
   my $credit = @authors ? join(' and ', @authors) . "'s " : '';
-  my $format = { 'Film' => 'film', 'TV Series' => 'television' }->{$self->type // ''} // 'screen';
+  my $format = { Film => 'film', TV => 'television' }->{$self->format // ''} // 'screen';
   my $summary = "$title is a $format adaptation of $credit" . $work->title;
   $summary .= ', produced by ' . $self->made_by if $self->made_by;
   return $summary . '.';
@@ -257,18 +271,14 @@ around title => sub {
   }
 };
 
-sub description{
+sub release_label {
   my $self = shift;
+  return join ' · ', grep { defined && length } ($self->format, $self->release_outlet);
+}
 
-  my $description = '';
-
-  if ($self->made_by) {
-    $description = $self->made_by . ' - ';
-  }
-
-  $description .= $self->year;
-
-  return $description;
+sub display_label {
+  my $self = shift;
+  return join ' · ', grep { defined && length } ($self->year, $self->release_label);
 }
 
 sub product_paths {

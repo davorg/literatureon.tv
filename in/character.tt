@@ -24,8 +24,7 @@ by
 <ul>
 [% FOR r IN roles %]
 <li><a href="/actors/[% r.actor.slug %]/">[% r.actor.name %]</a>[% IF r.name %] as [% r.name %][% END %] in
-<a href="/productions/[% r.production.slug %]/">[% r.production.title %]
-  ([% r.production.description %])</a></li>
+<a href="/productions/[% r.production.slug %]/">[% r.production.title | html %][% IF r.production.display_label %] ([% r.production.display_label | html %])[% END %]</a></li>
 [% END %]
 </ul>
 [% ELSE %]
