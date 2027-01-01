@@ -32,8 +32,10 @@
 <li><a href="/productions/[% p.slug %]/">[% year %][% IF p.title != work.title %] ([% p.title | html %])[% ELSIF year_counts.$year > 1 %] ([% p.made_by OR p.type | html %])[% END %]</a></li>
 [% END %]
 </ul>
+[% ELSIF work.no_known_screen_adaptation %]
+<p>We haven’t found a screen adaptation of this work.</p>
 [% ELSE %]
-<p>No productions found.</p>
+<p>No productions have been added to the catalogue yet.</p>
 [% END %]
 
 [% matrix = work.cast_matrix -%]

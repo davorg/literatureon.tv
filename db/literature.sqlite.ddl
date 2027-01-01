@@ -80,7 +80,7 @@ CREATE TABLE work (
   published datetime DEFAULT NULL,
   slug TEXT DEFAULT NULL,
   type TEXT CHECK (type IN ('Book', 'Play')) DEFAULT NULL
-, synopsis text);
+, synopsis text, no_known_screen_adaptation BOOLEAN NOT NULL DEFAULT 0 CHECK (no_known_screen_adaptation IN (0, 1)));
 CREATE INDEX idx_work_title ON work(title);
 CREATE TABLE IF NOT EXISTS "work_product" (
   "id" integer NOT NULL PRIMARY KEY AUTOINCREMENT

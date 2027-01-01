@@ -74,6 +74,12 @@ __PACKAGE__->table("work");
   data_type: 'text'
   is_nullable: 1
 
+=head2 no_known_screen_adaptation
+
+  data_type: 'boolean'
+  default_value: 0
+  is_nullable: 0
+
 =cut
 
 __PACKAGE__->add_columns(
@@ -89,6 +95,8 @@ __PACKAGE__->add_columns(
   { data_type => "text", default_value => \"null", is_nullable => 1 },
   "synopsis",
   { data_type => "text", is_nullable => 1 },
+  "no_known_screen_adaptation",
+  { data_type => "boolean", default_value => 0, is_nullable => 0 },
 );
 
 =head1 PRIMARY KEY
@@ -186,8 +194,8 @@ Composing rels: L</character_appearances> -> character
 __PACKAGE__->many_to_many("characters", "character_appearances", "character");
 
 
-# Created by DBIx::Class::Schema::Loader v0.07053 @ 2025-06-08 10:36:31
-# DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:qsjZ/Cm8qVxswgKC6TR3Jg
+# Created by DBIx::Class::Schema::Loader v0.07053 @ 2027-01-01 13:01:11
+# DO NOT MODIFY THIS OR ANYTHING ABOVE! md5sum:d2n4RjjMVSaOfBJbLS/StQ
 
 with 'Literature::Role::HasSlug', 'Literature::Role::HasProducts', 'MooX::Role::JSON_LD';
 
