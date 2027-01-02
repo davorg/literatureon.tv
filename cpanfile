@@ -3,6 +3,7 @@ requires 'perl', '5.038';
 requires 'DateTime::Format::SQLite';
 requires 'DBD::SQLite', '1.68';
 requires 'DBIx::Class';
+requires 'DBIx::Class::TimeStamp';
 requires 'File::Copy::Recursive';
 requires 'HTML::Entities';
 requires 'Moo';
