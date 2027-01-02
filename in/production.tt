@@ -47,5 +47,3 @@ as [% INCLUDE cast_character.tt role=a %]</li>
 [% ELSE %]
 <p>No cast found.</p>
 [% END %]
-
-[% INCLUDE amazon.tt type='DVD', search=production.title %]

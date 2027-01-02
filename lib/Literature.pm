@@ -9,6 +9,8 @@ use feature 'say';
 
 use Template;
 use File::Copy::Recursive 'dircopy';
+use File::Path 'make_path';
+use JSON::PP;
 use Time::Piece;
 use Literature::DisplayOrder qw(
   alphabetical_key by_name by_title by_publication by_release
@@ -40,6 +42,7 @@ field $vars = {
 };
 
 field $schema = Literature::Schema->get_schema;
+field %product_asins_by_path;
 
 method run {
 
@@ -51,6 +54,7 @@ method run {
   }
 
   $self->make_sitemap;
+  $self->write_product_index;
 
   dircopy('static', 'docs');
 }
@@ -172,7 +176,11 @@ method process_resource {
       };
 
       if ($obj->can('products')) {
-        $tt_vars->{products} = $obj->products(3);
+        my $asins = $obj->products;
+        if (@$asins) {
+          $product_asins_by_path{"/$path"} = $asins;
+          $tt_vars->{has_products} = 1;
+        }
       }
 
       if ($singular eq 'actor' || $singular eq 'character') {
@@ -235,6 +243,17 @@ method make_sitemap {
 
   $tt->process('sitemap.tt', $vars, 'sitemap.xml', binmode => ':encoding(UTF-8)')
     or die $tt->error;
+}
+
+method write_product_index {
+  my $directory = 'docs/data';
+  my $path = "$directory/products.json";
+  make_path($directory);
+
+  open my $file, '>:raw', $path or die "Cannot open $path: $!";
+  print {$file} JSON::PP->new->canonical->ascii->encode(\%product_asins_by_path), "\n"
+    or die "Cannot write $path: $!";
+  close $file or die "Cannot close $path: $!";
 }
 
 1;
