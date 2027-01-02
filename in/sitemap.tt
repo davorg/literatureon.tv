@@ -10,6 +10,13 @@
   <lastmod>[% date %]</lastmod>
   <priority>1.00</priority>
 </url>
+[% FOREACH path IN information_paths -%]
+<url>
+  <loc>[% url; path %]</loc>
+  <lastmod>[% date %]</lastmod>
+  <priority>0.80</priority>
+</url>
+[% END -%]
 [% FOREACH type IN ['actors', 'authors', 'characters', 'productions',
                     'works' ] -%]
 <url>

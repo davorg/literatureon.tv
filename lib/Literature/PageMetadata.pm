@@ -54,18 +54,19 @@ sub og_description {
 sub json_ld_type {
   my $self = shift;
 
-  return 'WebSite' unless $self->section;
-  return $self->entry ? 'WebPage' : 'CollectionPage';
+  return 'WebSite' if $self->path eq '/';
+  return 'WebPage' if !$self->section || $self->entry;
+  return 'CollectionPage';
 }
 
 sub json_ld_fields {
   return [
     'name',
-    { '@id' => sub { $_[0]->og_url . ($_[0]->section ? '#webpage' : '#website') } },
+    { '@id' => sub { $_[0]->og_url . ($_[0]->path eq '/' ? '#website' : '#webpage') } },
     { url => 'og_url' },
     { description => 'og_description' },
     { inLanguage => sub { 'en' } },
-    { isPartOf => sub { $_[0]->section ? { '@id' => $_[0]->site_url . '/#website' } : undef } },
+    { isPartOf => sub { $_[0]->path ne '/' ? { '@id' => $_[0]->site_url . '/#website' } : undef } },
     'breadcrumb',
     { mainEntity => 'main_entity' },
   ];

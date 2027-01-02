@@ -44,6 +44,7 @@ field $schema = Literature::Schema->get_schema;
 method run {
 
   $self->make_index;
+  $self->make_information_pages;
 
   for (keys %resources) {
     $self->process_resource($_);
@@ -78,6 +79,23 @@ method page_metadata (%fields) {
     site_url => $url,
     %fields,
   );
+}
+
+method make_information_pages {
+  my @pages = (
+    ['about', 'About', 'Learn what Literature on TV catalogues, how to compare adaptations and how to suggest additions or report corrections.'],
+    ['corrections', 'Corrections', 'Report a mistake or suggest a missing adaptation, character or cast credit in the Literature on TV catalogue.'],
+  );
+
+  for my $page (@pages) {
+    my ($slug, $name, $summary) = @$page;
+    my $path = "/$slug/";
+    my $seo = $self->page_metadata(path => $path, name => $name, summary => $summary);
+
+    $tt->process("$slug.tt", { seo => $seo }, "$slug/index.html", binmode => ':encoding(UTF-8)')
+      or die $tt->error;
+    push @{$vars->{information_paths}}, $path;
+  }
 }
 
 method actor_groups ($actors) {

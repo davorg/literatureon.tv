@@ -102,7 +102,12 @@
 </main>
 
     <footer class="container">
-      <p>Made by <a href="https://links.davecross.co.uk/">Dave Cross</a></p>
+      <p>Made by <a href="https://links.davecross.co.uk/">Dave Cross</a>
+        <span class="mx-2" aria-hidden="true">&middot;</span>
+        <a href="/about/"[% IF seo.path == '/about/' %] aria-current="page"[% END %]>About</a>
+        <span class="mx-2" aria-hidden="true">&middot;</span>
+        <a href="/corrections/"[% IF seo.path == '/corrections/' %] aria-current="page"[% END %]>Corrections</a>
+      </p>
     </footer>
 
     <!-- Bootstrap core JavaScript
