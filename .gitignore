@@ -1,5 +1,8 @@
 .env
 
+# Generated site
+/docs/
+
 # Local IMDb import tools and data
 /data/prod_imdb.json
 /imdb.conf

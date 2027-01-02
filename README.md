@@ -4,12 +4,10 @@ Literature on TV is a static catalogue of literary works and their screen adapta
 
 ## Build and preview
 
-Run from the repository root. Use Perl 5.38 or later for the experimental `class` feature in the generator. The build was verified with Perl 5.42.3. There is no dependency manifest. If you need to install the runtime modules, this is the set for the site build:
+Run from the repository root with Perl 5.38 or later. The deployment workflow uses Perl 5.42. Install the build dependencies from [`cpanfile`](cpanfile).
 
 ```sh
-cpanm Template File::Copy::Recursive DBIx::Class DBD::SQLite \
-  Moose MooseX::MarkAsMethods MooseX::NonMoose \
-  DateTime::Format::SQLite Moo HTML::Parser MooX::Role::SEOTags MooX::Role::JSON_LD
+cpanm --installdeps .
 ```
 
 Set the database and module paths explicitly for a build:
@@ -21,7 +19,13 @@ python3 -m http.server 8000 --directory docs
 
 Open `http://localhost:8000/`. Serve `docs/` at the root because site links and asset paths start with `/`. The build reads local files and needs no API key. The browser loads Bootstrap, fonts, analytics, and Amazon product images from external services.
 
-`docs/` is the checked-in publishing tree. Its `CNAME` specifies `literatureon.tv`, and the repository contains no deployment workflow or hosting configuration beyond that file. Make changes to the inputs, rebuild, and review the generated diff before committing a site change. The build writes into the existing output tree. It leaves stale pages and assets behind when a slug, record, or asset is removed, so review those paths explicitly. Keep `docs/CNAME` when rebuilding into a clean tree.
+`docs/` is ignored by Git. A local build writes into the existing output tree, so start with an empty output directory when checking removed or renamed pages.
+
+## Deploy
+
+The [Pages workflow](.github/workflows/pages.yml) builds from a clean checkout, uploads `docs/` as a Pages artifact, and deploys pushes to `main`. It can also be run manually from the Actions tab.
+
+To migrate from branch publishing, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** before pushing the commit that removes the checked-in output. Keep the custom domain set to `literatureon.tv` in Pages settings. The build copies [`static/CNAME`](static/CNAME) into the output, and GitHub Actions deployments use the domain configured in Pages settings. [GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## How the site fits together
 
@@ -79,9 +83,9 @@ For schema changes, inspect the live schema with `sqlite3 -readonly db/literatur
 
 ## Verify a change
 
-There is no tracked test suite or CI configuration. Start with a full build, then use the preview and inspect the output diff:
+Start with a full build, then use the preview to verify the affected pages.
 
 1. For data edits, run `sqlite3 -readonly "$LIT_DB_FILE" 'PRAGMA integrity_check; PRAGMA foreign_key_check;'` after setting `LIT_DB_FILE`. Expect `ok` and no foreign-key rows. Also check that changed rows have unique, nonempty slugs in their sections.
 2. Open `/works/pride-and-prejudice/`, `/productions/pride-and-prejudice_2026/`, and their linked author, character, and actor pages. These exercise the main relationships, stored prose, and layouts. Check the affected section index as well.
 3. Check `docs/sitemap.xml` for changed routes, parse the JSON-LD on affected detail pages, and check local links and assets.
-4. Review `git status --short` and `git diff --stat`. Sitemap date changes and shuffled products can contribute unrelated diffs. For layout changes, check a detail page at desktop and narrow widths. The home page includes the welcome modal. The shared wrapper currently tries to initialize it on detail pages too, where its element is absent.
+4. Review `git status --short` and `git diff --stat` for changes to the build inputs. For layout changes, check a detail page at desktop and narrow widths.
